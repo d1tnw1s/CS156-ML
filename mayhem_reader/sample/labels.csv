@@ -1,0 +1,1271 @@
+crop_file,slot_type,label_class,label_name,status,reviewed
+game_1/t1_r1_champion.png,champion,champion:518,Neeko,accepted,1
+game_1/t1_r2_champion.png,champion,champion:106,Volibear,accepted,1
+game_1/t1_r3_champion.png,champion,champion:412,Thresh,accepted,1
+game_1/t1_r4_champion.png,champion,champion:43,Karma,accepted,1
+game_1/t1_r5_champion.png,champion,champion:48,Trundle,accepted,1
+game_1/t2_r1_champion.png,champion,champion:18,Tristana,accepted,1
+game_1/t2_r2_champion.png,champion,champion:29,Twitch,accepted,1
+game_1/t2_r3_champion.png,champion,champion:113,Sejuani,accepted,1
+game_1/t2_r4_champion.png,champion,champion:86,Garen,accepted,1
+game_1/t2_r5_champion.png,champion,champion:800,Mel,accepted,1
+game_2/t1_r1_champion.png,champion,champion:21,Miss Fortune,accepted,1
+game_2/t1_r2_champion.png,champion,champion:223,Tahm Kench,accepted,1
+game_2/t1_r3_champion.png,champion,champion:103,Ahri,accepted,1
+game_2/t1_r4_champion.png,champion,champion:9,Fiddlesticks,accepted,1
+game_2/t1_r5_champion.png,champion,champion:145,Kai'Sa,accepted,1
+game_2/t2_r1_champion.png,champion,champion:895,Nilah,accepted,1
+game_2/t2_r2_champion.png,champion,champion:799,Ambessa,accepted,1
+game_2/t2_r3_champion.png,champion,champion:4,Twisted Fate,accepted,1
+game_2/t2_r4_champion.png,champion,champion:81,Ezreal,accepted,1
+game_2/t2_r5_champion.png,champion,champion:96,Kog'Maw,accepted,1
+game_3/t1_r1_champion.png,champion,champion:53,Blitzcrank,accepted,1
+game_3/t1_r2_champion.png,champion,champion:221,Zeri,accepted,1
+game_3/t1_r3_champion.png,champion,champion:122,Darius,accepted,1
+game_3/t1_r4_champion.png,champion,champion:102,Shyvana,accepted,1
+game_3/t1_r5_champion.png,champion,champion:17,Teemo,accepted,1
+game_3/t2_r1_champion.png,champion,champion:222,Jinx,accepted,1
+game_3/t2_r2_champion.png,champion,champion:104,Graves,accepted,1
+game_3/t2_r3_champion.png,champion,champion:54,Malphite,accepted,1
+game_3/t2_r4_champion.png,champion,champion:119,Draven,accepted,1
+game_3/t2_r5_champion.png,champion,champion:3,Galio,accepted,1
+game_4/t1_r1_champion.png,champion,champion:202,Jhin,accepted,1
+game_4/t1_r2_champion.png,champion,champion:59,Jarvan IV,accepted,1
+game_4/t1_r3_champion.png,champion,champion:42,Corki,accepted,1
+game_4/t1_r4_champion.png,champion,champion:150,Gnar,accepted,1
+game_4/t1_r5_champion.png,champion,champion:18,Tristana,accepted,1
+game_4/t2_r1_champion.png,champion,champion:21,Miss Fortune,accepted,1
+game_4/t2_r2_champion.png,champion,champion:12,Alistar,accepted,1
+game_4/t2_r3_champion.png,champion,champion:16,Soraka,accepted,1
+game_4/t2_r4_champion.png,champion,champion:115,Ziggs,accepted,1
+game_4/t2_r5_champion.png,champion,champion:43,Karma,accepted,1
+game_5/t1_r1_champion.png,champion,champion:518,Neeko,accepted,1
+game_5/t1_r2_champion.png,champion,champion:57,Maokai,accepted,1
+game_5/t1_r3_champion.png,champion,champion:1,Annie,accepted,1
+game_5/t1_r4_champion.png,champion,champion:35,Shaco,accepted,1
+game_5/t1_r5_champion.png,champion,champion:45,Veigar,accepted,1
+game_5/t2_r1_champion.png,champion,champion:221,Zeri,accepted,1
+game_5/t2_r2_champion.png,champion,champion:122,Darius,accepted,1
+game_5/t2_r3_champion.png,champion,champion:81,Ezreal,accepted,1
+game_5/t2_r4_champion.png,champion,champion:910,Hwei,accepted,1
+game_5/t2_r5_champion.png,champion,champion:233,Briar,accepted,1
+game_6/t1_r1_champion.png,champion,champion:110,Varus,accepted,1
+game_6/t1_r2_champion.png,champion,champion:35,Shaco,accepted,1
+game_6/t1_r3_champion.png,champion,champion:101,Xerath,accepted,1
+game_6/t1_r4_champion.png,champion,champion:200,Bel'Veth,accepted,1
+game_6/t1_r5_champion.png,champion,champion:27,Singed,accepted,1
+game_6/t2_r1_champion.png,champion,champion:427,Ivern,accepted,1
+game_6/t2_r2_champion.png,champion,champion:360,Samira,accepted,1
+game_6/t2_r3_champion.png,champion,champion:61,Orianna,accepted,1
+game_6/t2_r4_champion.png,champion,champion:143,Zyra,accepted,1
+game_6/t2_r5_champion.png,champion,champion:950,Naafiri,accepted,1
+game_7/t1_r1_champion.png,champion,champion:800,Mel,accepted,1
+game_7/t1_r2_champion.png,champion,champion:107,Rengar,accepted,1
+game_7/t1_r3_champion.png,champion,champion:203,Kindred,accepted,1
+game_7/t1_r4_champion.png,champion,champion:3,Galio,accepted,1
+game_7/t1_r5_champion.png,champion,champion:115,Ziggs,accepted,1
+game_7/t2_r1_champion.png,champion,champion:25,Morgana,accepted,1
+game_7/t2_r2_champion.png,champion,champion:21,Miss Fortune,accepted,1
+game_7/t2_r3_champion.png,champion,champion:57,Maokai,accepted,1
+game_7/t2_r4_champion.png,champion,champion:96,Kog'Maw,accepted,1
+game_7/t2_r5_champion.png,champion,champion:523,Aphelios,accepted,1
+game_8/t1_r1_champion.png,champion,champion:147,Seraphine,accepted,1
+game_8/t1_r2_champion.png,champion,champion:92,Riven,accepted,1
+game_8/t1_r3_champion.png,champion,champion:141,Kayn,accepted,1
+game_8/t1_r4_champion.png,champion,champion:25,Morgana,accepted,1
+game_8/t1_r5_champion.png,champion,champion:876,Lillia,accepted,1
+game_8/t2_r1_champion.png,champion,champion:4,Twisted Fate,accepted,1
+game_8/t2_r2_champion.png,champion,champion:888,Renata Glasc,accepted,1
+game_8/t2_r3_champion.png,champion,champion:875,Sett,accepted,1
+game_8/t2_r4_champion.png,champion,champion:498,Xayah,accepted,1
+game_8/t2_r5_champion.png,champion,champion:201,Braum,accepted,1
+game_9/t1_r1_champion.png,champion,champion:51,Caitlyn,accepted,1
+game_9/t1_r2_champion.png,champion,champion:429,Kalista,accepted,1
+game_9/t1_r3_champion.png,champion,champion:876,Lillia,accepted,1
+game_9/t1_r4_champion.png,champion,champion:136,Aurelion Sol,accepted,1
+game_9/t1_r5_champion.png,champion,champion:64,Lee Sin,accepted,1
+game_9/t2_r1_champion.png,champion,champion:29,Twitch,accepted,1
+game_9/t2_r2_champion.png,champion,champion:37,Sona,accepted,1
+game_9/t2_r3_champion.png,champion,champion:61,Orianna,accepted,1
+game_9/t2_r4_champion.png,champion,champion:22,Ashe,accepted,1
+game_9/t2_r5_champion.png,champion,champion:497,Rakan,accepted,1
+game_10/t1_r1_champion.png,champion,champion:429,Kalista,accepted,1
+game_10/t1_r2_champion.png,champion,champion:96,Kog'Maw,accepted,1
+game_10/t1_r3_champion.png,champion,champion:98,Shen,accepted,1
+game_10/t1_r4_champion.png,champion,champion:64,Lee Sin,accepted,1
+game_10/t1_r5_champion.png,champion,champion:51,Caitlyn,accepted,1
+game_10/t2_r1_champion.png,champion,champion:27,Singed,accepted,1
+game_10/t2_r2_champion.png,champion,champion:4,Twisted Fate,accepted,1
+game_10/t2_r3_champion.png,champion,champion:246,Qiyana,accepted,1
+game_10/t2_r4_champion.png,champion,champion:7,LeBlanc,accepted,1
+game_10/t2_r5_champion.png,champion,champion:22,Ashe,accepted,1
+game_1/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_1/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_1/t1_r2_spell1.png,spell,spell:32,Mark,accepted,1
+game_1/t1_r2_spell2.png,spell,spell:4,Flash,accepted,1
+game_1/t1_r3_spell1.png,spell,spell:32,Mark,accepted,1
+game_1/t1_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_1/t1_r4_spell1.png,spell,spell:6,Ghost,accepted,1
+game_1/t1_r4_spell2.png,spell,spell:7,Heal,accepted,1
+game_1/t1_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_1/t1_r5_spell2.png,spell,spell:6,Ghost,accepted,1
+game_1/t2_r1_spell1.png,spell,spell:13,Clarity,accepted,1
+game_1/t2_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_1/t2_r2_spell1.png,spell,spell:32,Mark,accepted,1
+game_1/t2_r2_spell2.png,spell,spell:4,Flash,accepted,1
+game_1/t2_r3_spell1.png,spell,spell:6,Ghost,accepted,1
+game_1/t2_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_1/t2_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_1/t2_r4_spell2.png,spell,spell:32,Mark,accepted,1
+game_1/t2_r5_spell1.png,spell,spell:6,Ghost,accepted,1
+game_1/t2_r5_spell2.png,spell,spell:4,Flash,accepted,1
+game_2/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_2/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_2/t1_r2_spell1.png,spell,spell:32,Mark,accepted,1
+game_2/t1_r2_spell2.png,spell,spell:4,Flash,accepted,1
+game_2/t1_r3_spell1.png,spell,spell:32,Mark,accepted,1
+game_2/t1_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_2/t1_r4_spell1.png,spell,spell:6,Ghost,accepted,1
+game_2/t1_r4_spell2.png,spell,spell:7,Heal,accepted,1
+game_2/t1_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_2/t1_r5_spell2.png,spell,spell:21,Barrier,accepted,1
+game_2/t2_r1_spell1.png,spell,spell:4,Flash,accepted,1
+game_2/t2_r1_spell2.png,spell,spell:21,Barrier,accepted,1
+game_2/t2_r2_spell1.png,spell,spell:1,Cleanse,accepted,1
+game_2/t2_r2_spell2.png,spell,spell:4,Flash,accepted,1
+game_2/t2_r3_spell1.png,spell,spell:32,Mark,accepted,1
+game_2/t2_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_2/t2_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_2/t2_r4_spell2.png,spell,spell:7,Heal,accepted,1
+game_2/t2_r5_spell1.png,spell,spell:6,Ghost,accepted,1
+game_2/t2_r5_spell2.png,spell,spell:4,Flash,accepted,1
+game_3/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_3/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_3/t1_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_3/t1_r2_spell2.png,spell,spell:32,Mark,accepted,1
+game_3/t1_r3_spell1.png,spell,spell:32,Mark,accepted,1
+game_3/t1_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_3/t1_r4_spell1.png,spell,spell:32,Mark,accepted,1
+game_3/t1_r4_spell2.png,spell,spell:4,Flash,accepted,1
+game_3/t1_r5_spell1.png,spell,spell:6,Ghost,accepted,1
+game_3/t1_r5_spell2.png,spell,spell:7,Heal,accepted,1
+game_3/t2_r1_spell1.png,spell,spell:6,Ghost,accepted,1
+game_3/t2_r1_spell2.png,spell,spell:7,Heal,accepted,1
+game_3/t2_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_3/t2_r2_spell2.png,spell,spell:7,Heal,accepted,1
+game_3/t2_r3_spell1.png,spell,spell:32,Mark,accepted,1
+game_3/t2_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_3/t2_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_3/t2_r4_spell2.png,spell,spell:7,Heal,accepted,1
+game_3/t2_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_3/t2_r5_spell2.png,spell,spell:32,Mark,accepted,1
+game_4/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_4/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_4/t1_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_4/t1_r2_spell2.png,spell,spell:32,Mark,accepted,1
+game_4/t1_r3_spell1.png,spell,spell:6,Ghost,accepted,1
+game_4/t1_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_4/t1_r4_spell1.png,spell,spell:32,Mark,accepted,1
+game_4/t1_r4_spell2.png,spell,spell:4,Flash,accepted,1
+game_4/t1_r5_spell1.png,spell,spell:6,Ghost,accepted,1
+game_4/t1_r5_spell2.png,spell,spell:4,Flash,accepted,1
+game_4/t2_r1_spell1.png,spell,spell:21,Barrier,accepted,1
+game_4/t2_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_4/t2_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_4/t2_r2_spell2.png,spell,spell:32,Mark,accepted,1
+game_4/t2_r3_spell1.png,spell,spell:32,Mark,accepted,1
+game_4/t2_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_4/t2_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_4/t2_r4_spell2.png,spell,spell:32,Mark,accepted,1
+game_4/t2_r5_spell1.png,spell,spell:32,Mark,accepted,1
+game_4/t2_r5_spell2.png,spell,spell:4,Flash,accepted,1
+game_5/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_5/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_5/t1_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_5/t1_r2_spell2.png,spell,spell:7,Heal,accepted,1
+game_5/t1_r3_spell1.png,spell,spell:32,Mark,accepted,1
+game_5/t1_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_5/t1_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_5/t1_r4_spell2.png,spell,spell:32,Mark,accepted,1
+game_5/t1_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_5/t1_r5_spell2.png,spell,spell:32,Mark,accepted,1
+game_5/t2_r1_spell1.png,spell,spell:4,Flash,accepted,1
+game_5/t2_r1_spell2.png,spell,spell:32,Mark,accepted,1
+game_5/t2_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_5/t2_r2_spell2.png,spell,spell:32,Mark,accepted,1
+game_5/t2_r3_spell1.png,spell,spell:7,Heal,accepted,1
+game_5/t2_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_5/t2_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_5/t2_r4_spell2.png,spell,spell:32,Mark,accepted,1
+game_5/t2_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_5/t2_r5_spell2.png,spell,spell:32,Mark,accepted,1
+game_6/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_6/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_6/t1_r2_spell1.png,spell,spell:13,Clarity,accepted,1
+game_6/t1_r2_spell2.png,spell,spell:4,Flash,accepted,1
+game_6/t1_r3_spell1.png,spell,spell:4,Flash,accepted,1
+game_6/t1_r3_spell2.png,spell,spell:32,Mark,accepted,1
+game_6/t1_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_6/t1_r4_spell2.png,spell,spell:32,Mark,accepted,1
+game_6/t1_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_6/t1_r5_spell2.png,spell,spell:32,Mark,accepted,1
+game_6/t2_r1_spell1.png,spell,spell:4,Flash,accepted,1
+game_6/t2_r1_spell2.png,spell,spell:32,Mark,accepted,1
+game_6/t2_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_6/t2_r2_spell2.png,spell,spell:7,Heal,accepted,1
+game_6/t2_r3_spell1.png,spell,spell:4,Flash,accepted,1
+game_6/t2_r3_spell2.png,spell,spell:32,Mark,accepted,1
+game_6/t2_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_6/t2_r4_spell2.png,spell,spell:32,Mark,accepted,1
+game_6/t2_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_6/t2_r5_spell2.png,spell,spell:32,Mark,accepted,1
+game_7/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_7/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_7/t1_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_7/t1_r2_spell2.png,spell,spell:32,Mark,accepted,1
+game_7/t1_r3_spell1.png,spell,spell:4,Flash,accepted,1
+game_7/t1_r3_spell2.png,spell,spell:6,Ghost,accepted,1
+game_7/t1_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_7/t1_r4_spell2.png,spell,spell:32,Mark,accepted,1
+game_7/t1_r5_spell1.png,spell,spell:6,Ghost,accepted,1
+game_7/t1_r5_spell2.png,spell,spell:4,Flash,accepted,1
+game_7/t2_r1_spell1.png,spell,spell:4,Flash,accepted,1
+game_7/t2_r1_spell2.png,spell,spell:7,Heal,accepted,1
+game_7/t2_r2_spell1.png,spell,spell:6,Ghost,accepted,1
+game_7/t2_r2_spell2.png,spell,spell:4,Flash,accepted,1
+game_7/t2_r3_spell1.png,spell,spell:32,Mark,accepted,1
+game_7/t2_r3_spell2.png,spell,spell:4,Flash,accepted,1
+game_7/t2_r4_spell1.png,spell,spell:14,Ignite,accepted,1
+game_7/t2_r4_spell2.png,spell,spell:4,Flash,accepted,1
+game_7/t2_r5_spell1.png,spell,spell:6,Ghost,accepted,1
+game_7/t2_r5_spell2.png,spell,spell:4,Flash,accepted,1
+game_8/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_8/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_8/t1_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_8/t1_r2_spell2.png,spell,spell:32,Mark,accepted,1
+game_8/t1_r3_spell1.png,spell,spell:4,Flash,accepted,1
+game_8/t1_r3_spell2.png,spell,spell:32,Mark,accepted,1
+game_8/t1_r4_spell1.png,spell,spell:6,Ghost,accepted,1
+game_8/t1_r4_spell2.png,spell,spell:4,Flash,accepted,1
+game_8/t1_r5_spell1.png,spell,spell:6,Ghost,accepted,1
+game_8/t1_r5_spell2.png,spell,spell:4,Flash,accepted,1
+game_8/t2_r1_spell1.png,spell,spell:4,Flash,accepted,1
+game_8/t2_r1_spell2.png,spell,spell:14,Ignite,accepted,1
+game_8/t2_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_8/t2_r2_spell2.png,spell,spell:32,Mark,accepted,1
+game_8/t2_r3_spell1.png,spell,spell:4,Flash,accepted,1
+game_8/t2_r3_spell2.png,spell,spell:32,Mark,accepted,1
+game_8/t2_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_8/t2_r4_spell2.png,spell,spell:6,Ghost,accepted,1
+game_8/t2_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_8/t2_r5_spell2.png,spell,spell:21,Barrier,accepted,1
+game_9/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_9/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_9/t1_r2_spell1.png,spell,spell:7,Heal,accepted,1
+game_9/t1_r2_spell2.png,spell,spell:4,Flash,accepted,1
+game_9/t1_r3_spell1.png,spell,spell:4,Flash,accepted,1
+game_9/t1_r3_spell2.png,spell,spell:13,Clarity,accepted,1
+game_9/t1_r4_spell1.png,spell,spell:14,Ignite,accepted,1
+game_9/t1_r4_spell2.png,spell,spell:4,Flash,accepted,1
+game_9/t1_r5_spell1.png,spell,spell:32,Mark,accepted,1
+game_9/t1_r5_spell2.png,spell,spell:4,Flash,accepted,1
+game_9/t2_r1_spell1.png,spell,spell:4,Flash,accepted,1
+game_9/t2_r1_spell2.png,spell,spell:7,Heal,accepted,1
+game_9/t2_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_9/t2_r2_spell2.png,spell,spell:7,Heal,accepted,1
+game_9/t2_r3_spell1.png,spell,spell:4,Flash,accepted,1
+game_9/t2_r3_spell2.png,spell,spell:32,Mark,accepted,1
+game_9/t2_r4_spell1.png,spell,spell:4,Flash,accepted,1
+game_9/t2_r4_spell2.png,spell,spell:32,Mark,accepted,1
+game_9/t2_r5_spell1.png,spell,spell:32,Mark,accepted,1
+game_9/t2_r5_spell2.png,spell,spell:4,Flash,accepted,1
+game_10/t1_r1_spell1.png,spell,spell:7,Heal,accepted,1
+game_10/t1_r1_spell2.png,spell,spell:4,Flash,accepted,1
+game_10/t1_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_10/t1_r2_spell2.png,spell,spell:21,Barrier,accepted,1
+game_10/t1_r3_spell1.png,spell,spell:4,Flash,accepted,1
+game_10/t1_r3_spell2.png,spell,spell:32,Mark,accepted,1
+game_10/t1_r4_spell1.png,spell,spell:13,Clarity,accepted,1
+game_10/t1_r4_spell2.png,spell,spell:7,Heal,accepted,1
+game_10/t1_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_10/t1_r5_spell2.png,spell,spell:32,Mark,accepted,1
+game_10/t2_r1_spell1.png,spell,spell:4,Flash,accepted,1
+game_10/t2_r1_spell2.png,spell,spell:6,Ghost,accepted,1
+game_10/t2_r2_spell1.png,spell,spell:4,Flash,accepted,1
+game_10/t2_r2_spell2.png,spell,spell:13,Clarity,accepted,1
+game_10/t2_r3_spell1.png,spell,spell:4,Flash,accepted,1
+game_10/t2_r3_spell2.png,spell,spell:32,Mark,accepted,1
+game_10/t2_r4_spell1.png,spell,spell:32,Mark,accepted,1
+game_10/t2_r4_spell2.png,spell,spell:4,Flash,accepted,1
+game_10/t2_r5_spell1.png,spell,spell:4,Flash,accepted,1
+game_10/t2_r5_spell2.png,spell,spell:6,Ghost,accepted,1
+game_1/t1_r1_augment1.png,augment,augment:73,Shadow Runner / Shrink Engine,accepted,1
+game_1/t1_r1_augment2.png,augment,augment:65,Phenomenal Evil,accepted,1
+game_1/t1_r1_augment3.png,augment,augment:19,Dashing / Flashy / En Passant,accepted,1
+game_1/t1_r1_augment4.png,augment,augment:88,Ultimate Revolution / Ultimate Roulette / Ult Bot,accepted,1
+game_1/t1_r2_augment1.png,augment,augment:68,Recursion / Bread And Butter / Bread And Jam +3 more,accepted,1
+game_1/t1_r2_augment2.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_1/t1_r2_augment3.png,augment,augment:237,Transmute: Gold / Transmute: Prismatic / Transmute: Chaos +2 more,accepted,1
+game_1/t1_r2_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_1/t1_r3_augment1.png,augment,augment:97,Witchful Thinking / Shark Tempest,accepted,1
+game_1/t1_r3_augment2.png,augment,augment:313,Tank Engine / Soul Eater,accepted,1
+game_1/t1_r3_augment3.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_1/t1_r3_augment4.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_1/t1_r4_augment1.png,augment,augment:2103,From Downtown,accepted,1
+game_1/t1_r4_augment2.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_1/t1_r4_augment3.png,augment,augment:12,Castle / Oathsworn / Unshackled +1 more,accepted,1
+game_1/t1_r4_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_1/t1_r5_augment1.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_1/t1_r5_augment2.png,augment,augment:2102,Pressure Cooker,accepted,1
+game_1/t1_r5_augment3.png,augment,augment:74,Shrink Ray / Titan's Resolve,accepted,1
+game_1/t1_r5_augment4.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_1/t2_r1_augment1.png,augment,augment:77,Soul Siphon,accepted,1
+game_1/t2_r1_augment2.png,augment,augment:1356,Critical Missile,accepted,1
+game_1/t2_r1_augment3.png,augment,augment:74,Shrink Ray / Titan's Resolve,accepted,1
+game_1/t2_r1_augment4.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_1/t2_r2_augment1.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_1/t2_r2_augment2.png,augment,augment:38,From Beginning to End / Warmup Routine / Hive Mind +4 more,accepted,1
+game_1/t2_r2_augment3.png,augment,augment:48,Jeweled Gauntlet,accepted,1
+game_1/t2_r2_augment4.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_1/t2_r3_augment1.png,augment,augment:12,Castle / Oathsworn / Unshackled +1 more,accepted,1
+game_1/t2_r3_augment2.png,augment,augment:20,Dawnbringer's Resolve / Evocation / Perseverance +1 more,accepted,1
+game_1/t2_r3_augment3.png,augment,augment:313,Tank Engine / Soul Eater,accepted,1
+game_1/t2_r3_augment4.png,augment,augment:88,Ultimate Revolution / Ultimate Roulette / Ult Bot,accepted,1
+game_1/t2_r4_augment1.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_1/t2_r4_augment2.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_1/t2_r4_augment3.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_1/t2_r4_augment4.png,augment,augment:2006,Dropkick / Porcupine,accepted,1
+game_1/t2_r5_augment1.png,augment,augment:65,Phenomenal Evil,accepted,1
+game_1/t2_r5_augment2.png,augment,augment:98,With Haste,accepted,1
+game_1/t2_r5_augment3.png,augment,augment:393,Icathia's Fall / Combusting Interest,accepted,1
+game_1/t2_r5_augment4.png,augment,augment:30,Eureka / Archmage,accepted,1
+game_2/t1_r1_augment1.png,augment,augment:3,Null Augment / Can't Touch This,accepted,1
+game_2/t1_r1_augment2.png,augment,augment:205,ADAPt / escAPADe / Upgrade Cutlass +3 more,accepted,1
+game_2/t1_r1_augment3.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_2/t1_r1_augment4.png,augment,augment:59,Mythical / Quest: Mad Hatter / Multitool +2 more,accepted,1
+game_2/t1_r2_augment1.png,augment,augment:18,Courage of the Colossus / Impassable / Adamant +1 more,accepted,1
+game_2/t1_r2_augment2.png,augment,augment:305,Leg Day / Kill Secured,accepted,1
+game_2/t1_r2_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_2/t1_r2_augment4.png,augment,augment:1335,Goldrend / Upgrade Hubris / Ravenous Bind,accepted,1
+game_2/t1_r3_augment1.png,augment,augment:211,It's Killing Time / Final Form / Surge Field,accepted,1
+game_2/t1_r3_augment2.png,augment,augment:1318,Upgrade Zhonya's,accepted,1
+game_2/t1_r3_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_2/t1_r3_augment4.png,augment,augment:50,Keystone Conjurer / Magic Missile / Spellwake,accepted,1
+game_2/t1_r4_augment1.png,augment,augment:88,Ultimate Revolution / Ultimate Roulette / Ult Bot,accepted,1
+game_2/t1_r4_augment2.png,augment,augment:97,Witchful Thinking / Shark Tempest,accepted,1
+game_2/t1_r4_augment3.png,augment,augment:68,Recursion / Bread And Butter / Bread And Jam +3 more,accepted,1
+game_2/t1_r4_augment4.png,augment,augment:138,Goredrink / Righteous Fury / Laser Heal +1 more,accepted,1
+game_2/t1_r5_augment1.png,augment,augment:1388,Infinite Recursion,accepted,1
+game_2/t1_r5_augment2.png,augment,augment:2018,Purist - Caster,accepted,1
+game_2/t1_r5_augment3.png,augment,augment:98,With Haste,accepted,1
+game_2/t1_r5_augment4.png,augment,augment:50,Keystone Conjurer / Magic Missile / Spellwake,accepted,1
+game_2/t2_r1_augment1.png,augment,augment:79,Symphony of War / Pin Cushion,accepted,1
+game_2/t2_r1_augment2.png,augment,augment:6,Blade Waltz / Blunt Force / Blood Brother +5 more,accepted,1
+game_2/t2_r1_augment3.png,augment,augment:74,Shrink Ray / Titan's Resolve,accepted,1
+game_2/t2_r1_augment4.png,augment,augment:1356,Critical Missile,accepted,1
+game_2/t2_r2_augment1.png,augment,augment:152,Quest: Steel Your Heart / Quest: Wooglet's Witchcap / Steel Your Heart +3 more,accepted,1
+game_2/t2_r2_augment2.png,augment,augment:6,Blade Waltz / Blunt Force / Blood Brother +5 more,accepted,1
+game_2/t2_r2_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_2/t2_r2_augment4.png,augment,augment:68,Recursion / Bread And Butter / Bread And Jam +3 more,accepted,1
+game_2/t2_r3_augment1.png,augment,augment:79,Symphony of War / Pin Cushion,accepted,1
+game_2/t2_r3_augment2.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_2/t2_r3_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_2/t2_r3_augment4.png,augment,augment:36,Firebrand,accepted,1
+game_2/t2_r4_augment1.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_2/t2_r4_augment2.png,augment,augment:1315,Swift and Safe,accepted,1
+game_2/t2_r4_augment3.png,augment,augment:68,Recursion / Bread And Butter / Bread And Jam +3 more,accepted,1
+game_2/t2_r4_augment4.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_2/t2_r5_augment1.png,augment,augment:1388,Infinite Recursion,accepted,1
+game_2/t2_r5_augment2.png,augment,augment:205,ADAPt / escAPADe / Upgrade Cutlass +3 more,accepted,1
+game_2/t2_r5_augment3.png,augment,augment:29,Ethereal Weapon / Overflow / Energetic Caster +2 more,accepted,1
+game_2/t2_r5_augment4.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_3/t1_r1_augment1.png,augment,augment:152,Quest: Steel Your Heart / Quest: Wooglet's Witchcap / Steel Your Heart +3 more,accepted,1
+game_3/t1_r1_augment2.png,augment,augment:25,Dive Bomber,accepted,1
+game_3/t1_r1_augment3.png,augment,augment:30,Eureka / Archmage,accepted,1
+game_3/t1_r2_augment1.png,augment,augment:47,It's Critical,accepted,1
+game_3/t1_r2_augment2.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_3/t1_r2_augment3.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_3/t1_r2_augment4.png,augment,augment:237,Transmute: Gold / Transmute: Prismatic / Transmute: Chaos +2 more,accepted,1
+game_3/t1_r3_augment1.png,augment,augment:68,Recursion / Bread And Butter / Bread And Jam +3 more,accepted,1
+game_3/t1_r3_augment2.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_3/t1_r3_augment3.png,augment,augment:18,Courage of the Colossus / Impassable / Adamant +1 more,accepted,1
+game_3/t1_r4_augment1.png,augment,augment:2102,Pressure Cooker,accepted,1
+game_3/t1_r4_augment2.png,augment,augment:43,Now You See Me / Escape Plan / Sneakerhead,accepted,1
+game_3/t1_r4_augment3.png,augment,augment:211,It's Killing Time / Final Form / Surge Field,accepted,1
+game_3/t1_r5_augment1.png,augment,augment:393,Icathia's Fall / Combusting Interest,accepted,1
+game_3/t1_r5_augment2.png,augment,augment:28,Erosion / Infernal Soul / Hybrid +1 more,accepted,1
+game_3/t1_r5_augment3.png,augment,augment:30,Eureka / Archmage,accepted,1
+game_3/t2_r1_augment1.png,augment,augment:47,It's Critical,accepted,1
+game_3/t2_r1_augment2.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_3/t2_r1_augment3.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_3/t2_r2_augment1.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_3/t2_r2_augment2.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_3/t2_r2_augment3.png,augment,augment:211,It's Killing Time / Final Form / Surge Field,accepted,1
+game_3/t2_r3_augment1.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_3/t2_r3_augment2.png,augment,augment:25,Dive Bomber,accepted,1
+game_3/t2_r3_augment3.png,augment,augment:88,Ultimate Revolution / Ultimate Roulette / Ult Bot,accepted,1
+game_3/t2_r4_augment1.png,augment,augment:1356,Critical Missile,accepted,1
+game_3/t2_r4_augment2.png,augment,augment:138,Goredrink / Righteous Fury / Laser Heal +1 more,accepted,1
+game_3/t2_r4_augment3.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_3/t2_r4_augment4.png,augment,augment:48,Jeweled Gauntlet,accepted,1
+game_3/t2_r5_augment1.png,augment,augment:12,Castle / Oathsworn / Unshackled +1 more,accepted,1
+game_3/t2_r5_augment2.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_3/t2_r5_augment3.png,augment,augment:53,Mad Scientist / Triggered Inferno,accepted,1
+game_4/t1_r1_augment1.png,augment,augment:77,Soul Siphon,accepted,1
+game_4/t1_r1_augment2.png,augment,augment:92,Vulnerability / Upgrade Infinity Edge / Upgrade Sundered Sky,accepted,1
+game_4/t1_r1_augment3.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_4/t1_r1_augment4.png,augment,augment:59,Mythical / Quest: Mad Hatter / Multitool +2 more,accepted,1
+game_4/t1_r2_augment1.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_4/t1_r2_augment2.png,augment,augment:2006,Dropkick / Porcupine,accepted,1
+game_4/t1_r2_augment3.png,augment,augment:29,Ethereal Weapon / Overflow / Energetic Caster +2 more,accepted,1
+game_4/t1_r2_augment4.png,augment,augment:77,Soul Siphon,accepted,1
+game_4/t1_r3_augment1.png,augment,augment:47,It's Critical,accepted,1
+game_4/t1_r3_augment2.png,augment,augment:73,Shadow Runner / Shrink Engine,accepted,1
+game_4/t1_r3_augment3.png,augment,augment:1032,Executioner / Spiritual Purification / Spirit of the Jungle Main,accepted,1
+game_4/t1_r3_augment4.png,augment,augment:1356,Critical Missile,accepted,1
+game_4/t1_r4_augment1.png,augment,augment:152,Quest: Steel Your Heart / Quest: Wooglet's Witchcap / Steel Your Heart +3 more,accepted,1
+game_4/t1_r4_augment2.png,augment,augment:97,Witchful Thinking / Shark Tempest,accepted,1
+game_4/t1_r4_augment3.png,augment,augment:211,It's Killing Time / Final Form / Surge Field,accepted,1
+game_4/t1_r4_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_4/t1_r5_augment1.png,augment,augment:38,From Beginning to End / Warmup Routine / Hive Mind +4 more,accepted,1
+game_4/t1_r5_augment2.png,augment,augment:92,Vulnerability / Upgrade Infinity Edge / Upgrade Sundered Sky,accepted,1
+game_4/t1_r5_augment3.png,augment,augment:1356,Critical Missile,accepted,1
+game_4/t1_r5_augment4.png,augment,augment:74,Shrink Ray / Titan's Resolve,accepted,1
+game_4/t2_r1_augment1.png,augment,augment:1356,Critical Missile,accepted,1
+game_4/t2_r1_augment2.png,augment,augment:47,It's Critical,accepted,1
+game_4/t2_r1_augment3.png,augment,augment:50,Keystone Conjurer / Magic Missile / Spellwake,accepted,1
+game_4/t2_r1_augment4.png,augment,augment:98,With Haste,accepted,1
+game_4/t2_r2_augment1.png,augment,augment:73,Shadow Runner / Shrink Engine,accepted,1
+game_4/t2_r2_augment2.png,augment,augment:21,Defensive Maneuvers / Ocean Soul / Our Healing,accepted,1
+game_4/t2_r2_augment3.png,augment,augment:6,Blade Waltz / Blunt Force / Blood Brother +5 more,accepted,1
+game_4/t2_r2_augment4.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_4/t2_r3_augment1.png,augment,augment:67,Rabble Rousing / Rejuvenation,accepted,1
+game_4/t2_r3_augment2.png,augment,augment:2103,From Downtown,accepted,1
+game_4/t2_r3_augment3.png,augment,augment:141,All For You,accepted,1
+game_4/t2_r3_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_4/t2_r4_augment1.png,augment,augment:393,Icathia's Fall / Combusting Interest,accepted,1
+game_4/t2_r4_augment2.png,augment,augment:50,Keystone Conjurer / Magic Missile / Spellwake,accepted,1
+game_4/t2_r4_augment3.png,augment,augment:68,Recursion / Bread And Butter / Bread And Jam +3 more,accepted,1
+game_4/t2_r4_augment4.png,augment,augment:1335,Goldrend / Upgrade Hubris / Ravenous Bind,accepted,1
+game_4/t2_r5_augment1.png,augment,augment:1372,I'm a Baby Kitty Where is Mama / Sonata,accepted,1
+game_4/t2_r5_augment2.png,augment,augment:118,Critical Healing,accepted,1
+game_4/t2_r5_augment3.png,augment,augment:73,Shadow Runner / Shrink Engine,accepted,1
+game_4/t2_r5_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_5/t1_r1_augment1.png,augment,augment:313,Tank Engine / Soul Eater,accepted,1
+game_5/t1_r1_augment2.png,augment,augment:152,Quest: Steel Your Heart / Quest: Wooglet's Witchcap / Steel Your Heart +3 more,accepted,1
+game_5/t1_r1_augment3.png,augment,augment:194,Fey Magic,accepted,1
+game_5/t1_r1_augment4.png,augment,augment:88,Ultimate Revolution / Ultimate Roulette / Ult Bot,accepted,1
+game_5/t1_r2_augment1.png,augment,augment:2006,Dropkick / Porcupine,accepted,1
+game_5/t1_r2_augment2.png,augment,augment:69,Repulsor / Holy Snowball,accepted,1
+game_5/t1_r2_augment3.png,augment,augment:49,Juice Box / Omni Soul,accepted,1
+game_5/t1_r2_augment4.png,augment,augment:2006,Dropkick / Porcupine,accepted,1
+game_5/t1_r3_augment1.png,augment,augment:38,From Beginning to End / Warmup Routine / Hive Mind +4 more,accepted,1
+game_5/t1_r3_augment2.png,augment,augment:88,Ultimate Revolution / Ultimate Roulette / Ult Bot,accepted,1
+game_5/t1_r3_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_5/t1_r3_augment4.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_5/t1_r4_augment1.png,augment,augment:6,Blade Waltz / Blunt Force / Blood Brother +5 more,accepted,1
+game_5/t1_r4_augment2.png,augment,augment:1349,Ultimate Awakening,accepted,1
+game_5/t1_r4_augment3.png,augment,augment:6,Blade Waltz / Blunt Force / Blood Brother +5 more,accepted,1
+game_5/t1_r4_augment4.png,augment,augment:310,Clown College / Scavenger / Death Dealer,accepted,1
+game_5/t1_r5_augment1.png,augment,augment:1335,Goldrend / Upgrade Hubris / Ravenous Bind,accepted,1
+game_5/t1_r5_augment2.png,augment,augment:1349,Ultimate Awakening,accepted,1
+game_5/t1_r5_augment3.png,augment,augment:2107,Hellbent,accepted,1
+game_5/t1_r5_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_5/t2_r1_augment1.png,augment,augment:36,Firebrand,accepted,1
+game_5/t2_r1_augment2.png,augment,augment:69,Repulsor / Holy Snowball,accepted,1
+game_5/t2_r1_augment3.png,augment,augment:211,It's Killing Time / Final Form / Surge Field,accepted,1
+game_5/t2_r1_augment4.png,augment,augment:53,Mad Scientist / Triggered Inferno,accepted,1
+game_5/t2_r2_augment1.png,augment,augment:23,Demon's Dance / Vampirism / Upgrade Sheen +1 more,accepted,1
+game_5/t2_r2_augment2.png,augment,augment:310,Clown College / Scavenger / Death Dealer,accepted,1
+game_5/t2_r2_augment3.png,augment,augment:48,Jeweled Gauntlet,accepted,1
+game_5/t2_r2_augment4.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_5/t2_r3_augment1.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_5/t2_r3_augment2.png,augment,augment:1388,Infinite Recursion,accepted,1
+game_5/t2_r3_augment3.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_5/t2_r3_augment4.png,augment,augment:54,Master of Duality / Spellcraft,accepted,1
+game_5/t2_r4_augment1.png,augment,augment:237,Transmute: Gold / Transmute: Prismatic / Transmute: Chaos +2 more,accepted,1
+game_5/t2_r4_augment2.png,augment,augment:45,Infernal Conduit,accepted,1
+game_5/t2_r4_augment3.png,augment,augment:49,Juice Box / Omni Soul,accepted,1
+game_5/t2_r4_augment4.png,augment,augment:48,Jeweled Gauntlet,accepted,1
+game_5/t2_r5_augment1.png,augment,augment:2111,BONK!,accepted,1
+game_5/t2_r5_augment2.png,augment,augment:205,ADAPt / escAPADe / Upgrade Cutlass +3 more,accepted,1
+game_5/t2_r5_augment3.png,augment,augment:2006,Dropkick / Porcupine,accepted,1
+game_5/t2_r5_augment4.png,augment,augment:2031,DropBear / Shark Bait,accepted,1
+game_6/t1_r1_augment1.png,augment,augment:1356,Critical Missile,accepted,1
+game_6/t1_r1_augment2.png,augment,augment:92,Vulnerability / Upgrade Infinity Edge / Upgrade Sundered Sky,accepted,1
+game_6/t1_r1_augment3.png,augment,augment:48,Jeweled Gauntlet,accepted,1
+game_6/t1_r1_augment4.png,augment,augment:50,Keystone Conjurer / Magic Missile / Spellwake,accepted,1
+game_6/t1_r2_augment1.png,augment,augment:38,From Beginning to End / Warmup Routine / Hive Mind +4 more,accepted,1
+game_6/t1_r2_augment2.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_6/t1_r2_augment3.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_6/t1_r2_augment4.png,augment,augment:1335,Goldrend / Upgrade Hubris / Ravenous Bind,accepted,1
+game_6/t1_r3_augment1.png,augment,augment:29,Ethereal Weapon / Overflow / Energetic Caster +2 more,accepted,1
+game_6/t1_r3_augment2.png,augment,augment:38,From Beginning to End / Warmup Routine / Hive Mind +4 more,accepted,1
+game_6/t1_r3_augment3.png,augment,augment:53,Mad Scientist / Triggered Inferno,accepted,1
+game_6/t1_r3_augment4.png,augment,augment:73,Shadow Runner / Shrink Engine,accepted,1
+game_6/t1_r4_augment1.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_6/t1_r4_augment2.png,augment,augment:47,It's Critical,accepted,1
+game_6/t1_r4_augment3.png,augment,augment:53,Mad Scientist / Triggered Inferno,accepted,1
+game_6/t1_r4_augment4.png,augment,augment:59,Mythical / Quest: Mad Hatter / Multitool +2 more,accepted,1
+game_6/t1_r5_augment1.png,augment,augment:68,Recursion / Bread And Butter / Bread And Jam +3 more,accepted,1
+game_6/t1_r5_augment2.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_6/t1_r5_augment3.png,augment,augment:30,Eureka / Archmage,accepted,1
+game_6/t1_r5_augment4.png,augment,augment:237,Transmute: Gold / Transmute: Prismatic / Transmute: Chaos +2 more,accepted,1
+game_6/t2_r1_augment1.png,augment,augment:118,Critical Healing,accepted,1
+game_6/t2_r1_augment2.png,augment,augment:73,Shadow Runner / Shrink Engine,accepted,1
+game_6/t2_r1_augment3.png,augment,augment:95,Windspeaker's Blessing / Necromancer / Protein Shake,accepted,1
+game_6/t2_r1_augment4.png,augment,augment:1372,I'm a Baby Kitty Where is Mama / Sonata,accepted,1
+game_6/t2_r2_augment1.png,augment,augment:92,Vulnerability / Upgrade Infinity Edge / Upgrade Sundered Sky,accepted,1
+game_6/t2_r2_augment2.png,augment,augment:1356,Critical Missile,accepted,1
+game_6/t2_r2_augment3.png,augment,augment:53,Mad Scientist / Triggered Inferno,accepted,1
+game_6/t2_r2_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_6/t2_r3_augment1.png,augment,augment:317,Pandora's Box / Overextender,accepted,1
+game_6/t2_r3_augment2.png,augment,augment:211,It's Killing Time / Final Form / Surge Field,accepted,1
+game_6/t2_r3_augment3.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_6/t2_r3_augment4.png,augment,augment:393,Icathia's Fall / Combusting Interest,accepted,1
+game_6/t2_r4_augment1.png,augment,augment:1335,Goldrend / Upgrade Hubris / Ravenous Bind,accepted,1
+game_6/t2_r4_augment2.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_6/t2_r4_augment3.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_6/t2_r4_augment4.png,augment,augment:1032,Executioner / Spiritual Purification / Spirit of the Jungle Main,accepted,1
+game_6/t2_r5_augment1.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_6/t2_r5_augment2.png,augment,augment:6,Blade Waltz / Blunt Force / Blood Brother +5 more,accepted,1
+game_6/t2_r5_augment3.png,augment,augment:192,Quest: Angel of Retribution / King Me,accepted,1
+game_6/t2_r5_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_7/t1_r1_augment1.png,augment,augment:1323,Cruelty,accepted,1
+game_7/t1_r1_augment2.png,augment,augment:211,It's Killing Time / Final Form / Surge Field,accepted,1
+game_7/t1_r1_augment3.png,augment,augment:97,Witchful Thinking / Shark Tempest,accepted,1
+game_7/t1_r1_augment4.png,augment,augment:59,Mythical / Quest: Mad Hatter / Multitool +2 more,accepted,1
+game_7/t1_r2_augment1.png,augment,augment:48,Jeweled Gauntlet,accepted,1
+game_7/t1_r2_augment2.png,augment,augment:6,Blade Waltz / Blunt Force / Blood Brother +5 more,accepted,1
+game_7/t1_r2_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_7/t1_r2_augment4.png,augment,augment:2042,Hide on Bush,accepted,1
+game_7/t1_r3_augment1.png,augment,augment:2107,Hellbent,accepted,1
+game_7/t1_r3_augment2.png,augment,augment:47,It's Critical,accepted,1
+game_7/t1_r3_augment3.png,augment,augment:2024,Crit 'n Cast,accepted,1
+game_7/t1_r3_augment4.png,augment,augment:77,Soul Siphon,accepted,1
+game_7/t1_r4_augment1.png,augment,augment:18,Courage of the Colossus / Impassable / Adamant +1 more,accepted,1
+game_7/t1_r4_augment2.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_7/t1_r4_augment3.png,augment,augment:97,Witchful Thinking / Shark Tempest,accepted,1
+game_7/t1_r4_augment4.png,augment,augment:61,OK Boomerang / Quantum Computing / And My Axe! +3 more,accepted,1
+game_7/t1_r5_augment1.png,augment,augment:88,Ultimate Revolution / Ultimate Roulette / Ult Bot,accepted,1
+game_7/t1_r5_augment2.png,augment,augment:65,Phenomenal Evil,accepted,1
+game_7/t1_r5_augment3.png,augment,augment:123,Summoner's Roulette / Stats! / Stats on Stats! +2 more,accepted,1
+game_7/t1_r5_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_7/t2_r1_augment1.png,augment,augment:45,Infernal Conduit,accepted,1
+game_7/t2_r1_augment2.png,augment,augment:138,Goredrink / Righteous Fury / Laser Heal +1 more,accepted,1
+game_7/t2_r1_augment3.png,augment,augment:44,Ice Cold,accepted,1
+game_7/t2_r2_augment1.png,augment,augment:1388,Infinite Recursion,accepted,1
+game_7/t2_r2_augment2.png,augment,augment:1356,Critical Missile,accepted,1
+game_7/t2_r2_augment3.png,augment,augment:205,ADAPt / escAPADe / Upgrade Cutlass +3 more,accepted,1
+game_7/t2_r2_augment4.png,augment,augment:97,Witchful Thinking / Shark Tempest,accepted,1
+game_7/t2_r3_augment1.png,augment,augment:54,Master of Duality / Spellcraft,accepted,1
+game_7/t2_r3_augment2.png,augment,augment:2006,Dropkick / Porcupine,accepted,1
+game_7/t2_r3_augment3.png,augment,augment:21,Defensive Maneuvers / Ocean Soul / Our Healing,accepted,1
+game_7/t2_r3_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_7/t2_r4_augment1.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_7/t2_r4_augment2.png,augment,augment:36,Firebrand,accepted,1
+game_7/t2_r4_augment3.png,augment,augment:1415,Twin Fire / Zealot,accepted,1
+game_7/t2_r4_augment4.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_7/t2_r5_augment1.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_7/t2_r5_augment2.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_7/t2_r5_augment3.png,augment,augment:1415,Twin Fire / Zealot,accepted,1
+game_7/t2_r5_augment4.png,augment,augment:195,Giant Slayer / Magical Girl / Wind Beneath Blade +1 more,accepted,1
+game_8/t1_r1_augment1.png,augment,augment:48,Jeweled Gauntlet,accepted,1
+game_8/t1_r1_augment2.png,augment,augment:1415,Twin Fire / Zealot,accepted,1
+game_8/t1_r1_augment3.png,augment,augment:138,Goredrink / Righteous Fury / Laser Heal +1 more,accepted,1
+game_8/t1_r1_augment4.png,augment,augment:105,Homeguard,accepted,1
+game_8/t1_r2_augment1.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_8/t1_r2_augment2.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_8/t1_r2_augment3.png,augment,augment:68,Recursion / Bread And Butter / Bread And Jam +3 more,accepted,1
+game_8/t1_r2_augment4.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_8/t1_r3_augment1.png,augment,augment:205,ADAPt / escAPADe / Upgrade Cutlass +3 more,accepted,1
+game_8/t1_r3_augment2.png,augment,augment:305,Leg Day / Kill Secured,accepted,1
+game_8/t1_r3_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_8/t1_r3_augment4.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_8/t1_r4_augment1.png,augment,augment:1388,Infinite Recursion,accepted,1
+game_8/t1_r4_augment2.png,augment,augment:138,Goredrink / Righteous Fury / Laser Heal +1 more,accepted,1
+game_8/t1_r4_augment3.png,augment,augment:211,It's Killing Time / Final Form / Surge Field,accepted,1
+game_8/t1_r4_augment4.png,augment,augment:123,Summoner's Roulette / Stats! / Stats on Stats! +2 more,accepted,1
+game_8/t1_r5_augment1.png,augment,augment:88,Ultimate Revolution / Ultimate Roulette / Ult Bot,accepted,1
+game_8/t1_r5_augment2.png,augment,augment:97,Witchful Thinking / Shark Tempest,accepted,1
+game_8/t1_r5_augment3.png,augment,augment:138,Goredrink / Righteous Fury / Laser Heal +1 more,accepted,1
+game_8/t1_r5_augment4.png,augment,augment:59,Mythical / Quest: Mad Hatter / Multitool +2 more,accepted,1
+game_8/t2_r1_augment1.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_8/t2_r1_augment2.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_8/t2_r1_augment3.png,augment,augment:113,Skilled Sniper,accepted,1
+game_8/t2_r1_augment4.png,augment,augment:97,Witchful Thinking / Shark Tempest,accepted,1
+game_8/t2_r2_augment1.png,augment,augment:2104,Spirit Bomb,accepted,1
+game_8/t2_r2_augment2.png,augment,augment:105,Homeguard,accepted,1
+game_8/t2_r2_augment3.png,augment,augment:55,Midnight Express / Divine Intervention,accepted,1
+game_8/t2_r2_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_8/t2_r3_augment1.png,augment,augment:8,Buckle Up / Stuck In Here With Me,accepted,1
+game_8/t2_r3_augment2.png,augment,augment:123,Summoner's Roulette / Stats! / Stats on Stats! +2 more,accepted,1
+game_8/t2_r3_augment3.png,augment,augment:1335,Goldrend / Upgrade Hubris / Ravenous Bind,accepted,1
+game_8/t2_r3_augment4.png,augment,augment:112,Ultimate Unstoppable,accepted,1
+game_8/t2_r4_augment1.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_8/t2_r4_augment2.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_8/t2_r4_augment3.png,augment,augment:83,Thief's Gloves / Gamba Anvil / Hat Trick +5 more,accepted,1
+game_8/t2_r4_augment4.png,augment,augment:1415,Twin Fire / Zealot,accepted,1
+game_8/t2_r5_augment1.png,augment,augment:152,Quest: Steel Your Heart / Quest: Wooglet's Witchcap / Steel Your Heart +3 more,accepted,1
+game_8/t2_r5_augment2.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_8/t2_r5_augment3.png,augment,augment:20,Dawnbringer's Resolve / Evocation / Perseverance +1 more,accepted,1
+game_8/t2_r5_augment4.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_9/t1_r1_augment1.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_9/t1_r1_augment2.png,augment,augment:152,Quest: Steel Your Heart / Quest: Wooglet's Witchcap / Steel Your Heart +3 more,accepted,1
+game_9/t1_r1_augment3.png,augment,augment:138,Goredrink / Righteous Fury / Laser Heal +1 more,accepted,1
+game_9/t1_r1_augment4.png,augment,augment:47,It's Critical,accepted,1
+game_9/t1_r2_augment1.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_9/t1_r2_augment2.png,augment,augment:81,Tap Dancer,accepted,1
+game_9/t1_r2_augment3.png,augment,augment:1415,Twin Fire / Zealot,accepted,1
+game_9/t1_r2_augment4.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_9/t1_r3_augment1.png,augment,augment:195,Giant Slayer / Magical Girl / Wind Beneath Blade +1 more,accepted,1
+game_9/t1_r3_augment2.png,augment,augment:237,Transmute: Gold / Transmute: Prismatic / Transmute: Chaos +2 more,accepted,1
+game_9/t1_r3_augment3.png,augment,augment:59,Mythical / Quest: Mad Hatter / Multitool +2 more,accepted,1
+game_9/t1_r3_augment4.png,augment,augment:393,Icathia's Fall / Combusting Interest,accepted,1
+game_9/t1_r4_augment1.png,augment,augment:48,Jeweled Gauntlet,accepted,1
+game_9/t1_r4_augment2.png,augment,augment:152,Quest: Steel Your Heart / Quest: Wooglet's Witchcap / Steel Your Heart +3 more,accepted,1
+game_9/t1_r4_augment3.png,augment,augment:1415,Twin Fire / Zealot,accepted,1
+game_9/t1_r4_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_9/t1_r5_augment1.png,augment,augment:53,Mad Scientist / Triggered Inferno,accepted,1
+game_9/t1_r5_augment2.png,augment,augment:2006,Dropkick / Porcupine,accepted,1
+game_9/t1_r5_augment3.png,augment,augment:305,Leg Day / Kill Secured,accepted,1
+game_9/t1_r5_augment4.png,augment,augment:123,Summoner's Roulette / Stats! / Stats on Stats! +2 more,accepted,1
+game_9/t2_r1_augment1.png,augment,augment:79,Symphony of War / Pin Cushion,accepted,1
+game_9/t2_r1_augment2.png,augment,augment:58,Mystic Punch,accepted,1
+game_9/t2_r1_augment3.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_9/t2_r1_augment4.png,augment,augment:77,Soul Siphon,accepted,1
+game_9/t2_r2_augment1.png,augment,augment:15,Circle of Death / Sonic Boom / Crack Open That Egg,accepted,1
+game_9/t2_r2_augment2.png,augment,augment:1388,Infinite Recursion,accepted,1
+game_9/t2_r2_augment3.png,augment,augment:15,Circle of Death / Sonic Boom / Crack Open That Egg,accepted,1
+game_9/t2_r2_augment4.png,augment,augment:141,All For You,accepted,1
+game_9/t2_r3_augment1.png,augment,augment:1388,Infinite Recursion,accepted,1
+game_9/t2_r3_augment2.png,augment,augment:237,Transmute: Gold / Transmute: Prismatic / Transmute: Chaos +2 more,accepted,1
+game_9/t2_r3_augment3.png,augment,augment:1318,Upgrade Zhonya's,accepted,1
+game_9/t2_r3_augment4.png,augment,augment:98,With Haste,accepted,1
+game_9/t2_r4_augment1.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_9/t2_r4_augment2.png,augment,augment:79,Symphony of War / Pin Cushion,accepted,1
+game_9/t2_r4_augment3.png,augment,augment:22,Deft / Lightning Strikes / The Brutalizer +9 more,accepted,1
+game_9/t2_r4_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_9/t2_r5_augment1.png,augment,augment:1388,Infinite Recursion,accepted,1
+game_9/t2_r5_augment2.png,augment,augment:48,Jeweled Gauntlet,accepted,1
+game_9/t2_r5_augment3.png,augment,augment:28,Erosion / Infernal Soul / Hybrid +1 more,accepted,1
+game_9/t2_r5_augment4.png,augment,augment:19,Dashing / Flashy / En Passant,accepted,1
+game_10/t1_r1_augment1.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_10/t1_r1_augment2.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_10/t1_r1_augment3.png,augment,augment:138,Goredrink / Righteous Fury / Laser Heal +1 more,accepted,1
+game_10/t1_r1_augment4.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_10/t1_r2_augment1.png,augment,augment:6,Blade Waltz / Blunt Force / Blood Brother +5 more,accepted,1
+game_10/t1_r2_augment2.png,augment,augment:68,Recursion / Bread And Butter / Bread And Jam +3 more,accepted,1
+game_10/t1_r2_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_10/t1_r2_augment4.png,augment,augment:71,Scopier Weapons / Scopiest Weapons / Scoped Weapons,accepted,1
+game_10/t1_r3_augment1.png,augment,augment:1319,Upgrade Immolate,accepted,1
+game_10/t1_r3_augment2.png,augment,augment:18,Courage of the Colossus / Impassable / Adamant +1 more,accepted,1
+game_10/t1_r3_augment3.png,augment,augment:237,Transmute: Gold / Transmute: Prismatic / Transmute: Chaos +2 more,accepted,1
+game_10/t1_r3_augment4.png,augment,augment:74,Shrink Ray / Titan's Resolve,accepted,1
+game_10/t1_r4_augment1.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_10/t1_r4_augment2.png,augment,augment:59,Mythical / Quest: Mad Hatter / Multitool +2 more,accepted,1
+game_10/t1_r4_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_10/t1_r4_augment4.png,augment,augment:1329,Biggest Snowball Ever / Pinball,accepted,1
+game_10/t1_r5_augment1.png,augment,augment:1415,Twin Fire / Zealot,accepted,1
+game_10/t1_r5_augment2.png,augment,augment:1356,Critical Missile,accepted,1
+game_10/t1_r5_augment3.png,augment,augment:92,Vulnerability / Upgrade Infinity Edge / Upgrade Sundered Sky,accepted,1
+game_10/t1_r5_augment4.png,augment,augment:6,Blade Waltz / Blunt Force / Blood Brother +5 more,accepted,1
+game_10/t2_r1_augment1.png,augment,augment:97,Witchful Thinking / Shark Tempest,accepted,1
+game_10/t2_r1_augment2.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_10/t2_r1_augment3.png,augment,augment:1335,Goldrend / Upgrade Hubris / Ravenous Bind,accepted,1
+game_10/t2_r1_augment4.png,augment,augment:195,Giant Slayer / Magical Girl / Wind Beneath Blade +1 more,accepted,1
+game_10/t2_r2_augment1.png,augment,augment:1415,Twin Fire / Zealot,accepted,1
+game_10/t2_r2_augment2.png,augment,augment:38,From Beginning to End / Warmup Routine / Hive Mind +4 more,accepted,1
+game_10/t2_r2_augment3.png,augment,augment:113,Skilled Sniper,accepted,1
+game_10/t2_r2_augment4.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_10/t2_r3_augment1.png,augment,augment:205,ADAPt / escAPADe / Upgrade Cutlass +3 more,accepted,1
+game_10/t2_r3_augment2.png,augment,augment:23,Demon's Dance / Vampirism / Upgrade Sheen +1 more,accepted,1
+game_10/t2_r3_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_10/t2_r3_augment4.png,augment,augment:41,Goliath,accepted,1
+game_10/t2_r4_augment1.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_10/t2_r4_augment2.png,augment,augment:51,Light 'em Up! / Marksmage / Heavy Hitter +6 more,accepted,1
+game_10/t2_r4_augment3.png,augment,augment:50,Keystone Conjurer / Magic Missile / Spellwake,accepted,1
+game_10/t2_r4_augment4.png,augment,augment:30,Eureka / Archmage,accepted,1
+game_10/t2_r5_augment1.png,augment,augment:1415,Twin Fire / Zealot,accepted,1
+game_10/t2_r5_augment2.png,augment,augment:138,Goredrink / Righteous Fury / Laser Heal +1 more,accepted,1
+game_10/t2_r5_augment3.png,augment,augment:1103,Bread And Butter / Bread And Jam / Bread and Cheese +18 more,accepted,1
+game_10/t2_r5_augment4.png,augment,augment:225,Dual Wield / Slow and Steady / Slow And Steady +1 more,accepted,1
+game_1/t1_r1_item1.png,item,item:4645,Shadowflame,accepted,1
+game_1/t1_r1_item2.png,item,item:6655,Luden's Echo,accepted,1
+game_1/t1_r1_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_1/t1_r1_item4.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_1/t1_r1_item5.png,item,item:3165,Morellonomicon,accepted,1
+game_1/t1_r1_item6.png,item,item:3113,Aether Wisp,accepted,1
+game_1/t1_r2_item1.png,item,item:3047,Plated Steelcaps,accepted,1
+game_1/t1_r2_item2.png,item,item:3084,Heartsteel,accepted,1
+game_1/t1_r2_item3.png,item,item:3075,Thornmail,accepted,1
+game_1/t1_r2_item4.png,item,item:3110,Frozen Heart,accepted,1
+game_1/t1_r2_item5.png,item,item:2502,Unending Despair,accepted,1
+game_1/t1_r2_item6.png,item,item:1011,Giant's Belt,accepted,1
+game_1/t1_r3_item1.png,item,item:3084,Heartsteel,accepted,1
+game_1/t1_r3_item2.png,item,item:3121,Fimbulwinter,accepted,1
+game_1/t1_r3_item3.png,item,item:3111,Mercury's Treads,accepted,1
+game_1/t1_r3_item4.png,item,item:2504,Kaenic Rookern,accepted,1
+game_1/t1_r3_item5.png,item,item:3075,Thornmail,accepted,1
+game_1/t1_r3_item6.png,item,item:1029,Cloth Armor,accepted,1
+game_1/t1_r4_item1.png,item,item:3118,Malignance,accepted,1
+game_1/t1_r4_item2.png,item,item:6655,Luden's Echo,accepted,1
+game_1/t1_r4_item3.png,item,item:4645,Shadowflame,accepted,1
+game_1/t1_r4_item4.png,item,item:3135,Void Staff,accepted,1
+game_1/t1_r4_item5.png,item,item:1058,Needlessly Large Rod,accepted,1
+game_1/t1_r4_item6.png,item,item:1058,Needlessly Large Rod,accepted,1
+game_1/t1_r5_item1.png,item,item:3111,Mercury's Treads,accepted,1
+game_1/t1_r5_item2.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_1/t1_r5_item3.png,item,item:3068,Sunfire Aegis,accepted,1
+game_1/t1_r5_item4.png,item,item:3084,Heartsteel,accepted,1
+game_1/t1_r5_item5.png,item,item:2021,Tunneler,accepted,1
+game_1/t1_r5_item6.png,item,item:1036,Long Sword,accepted,1
+game_1/t2_r1_item1.png,item,item:3095,Stormrazor,accepted,1
+game_1/t2_r1_item2.png,item,item:6676,The Collector,accepted,1
+game_1/t2_r1_item3.png,item,item:3006,Berserker's Greaves,accepted,1
+game_1/t2_r1_item4.png,item,item:1043,Recurve Bow,accepted,1
+game_1/t2_r1_item5.png,item,item:3031,Infinity Edge,accepted,1
+game_1/t2_r1_item6.png,item,item:1036,Long Sword,accepted,1
+game_1/t2_r2_item1.png,item,item:3032,Yun Tal Wildarrows,accepted,1
+game_1/t2_r2_item2.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_1/t2_r2_item3.png,item,item:3031,Infinity Edge,accepted,1
+game_1/t2_r2_item4.png,item,item:3115,Nashor's Tooth,accepted,1
+game_1/t2_r2_item5.png,item,item:3145,Hextech Alternator,accepted,1
+game_1/t2_r3_item1.png,item,item:3084,Heartsteel,accepted,1
+game_1/t2_r3_item2.png,item,item:3083,Warmog's Armor,accepted,1
+game_1/t2_r3_item3.png,item,item:2502,Unending Despair,accepted,1
+game_1/t2_r3_item4.png,item,item:6660,Bami's Cinder / Item_226660_Name,accepted,1
+game_1/t2_r3_item5.png,item,item:3211,Spectre's Cowl,accepted,1
+game_1/t2_r4_item1.png,item,item:3006,Berserker's Greaves,accepted,1
+game_1/t2_r4_item2.png,item,item:3046,Phantom Dancer,accepted,1
+game_1/t2_r4_item3.png,item,item:3033,Mortal Reminder,accepted,1
+game_1/t2_r4_item4.png,item,item:3031,Infinity Edge,accepted,1
+game_1/t2_r4_item5.png,item,item:6631,Stridebreaker,accepted,1
+game_1/t2_r5_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_1/t2_r5_item2.png,item,item:3135,Void Staff,accepted,1
+game_1/t2_r5_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_1/t2_r5_item4.png,item,item:4645,Shadowflame,accepted,1
+game_1/t2_r5_item5.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_1/t2_r5_item6.png,item,item:2420,Seeker's Armguard,accepted,1
+game_2/t1_r1_item1.png,item,item:6676,The Collector,accepted,1
+game_2/t1_r1_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_2/t1_r1_item3.png,item,item:3094,Rapid Firecannon,accepted,1
+game_2/t1_r1_item4.png,item,item:3072,Bloodthirster,accepted,1
+game_2/t1_r1_item5.png,item,item:3031,Infinity Edge,accepted,1
+game_2/t1_r1_item6.png,item,item:6696,Axiom Arc,accepted,1
+game_2/t1_r2_item1.png,item,item:3084,Heartsteel,accepted,1
+game_2/t1_r2_item2.png,item,item:3047,Plated Steelcaps,accepted,1
+game_2/t1_r2_item3.png,item,item:3075,Thornmail,accepted,1
+game_2/t1_r2_item4.png,item,item:2502,Unending Despair,accepted,1
+game_2/t1_r2_item5.png,item,item:3065,Spirit Visage,accepted,1
+game_2/t1_r2_item6.png,item,item:6665,"Jak'Sho, The Protean",accepted,1
+game_2/t1_r3_item1.png,item,item:3157,Zhonya's Hourglass,accepted,1
+game_2/t1_r3_item2.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_2/t1_r3_item3.png,item,item:4645,Shadowflame,accepted,1
+game_2/t1_r3_item4.png,item,item:6655,Luden's Echo,accepted,1
+game_2/t1_r3_item5.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_2/t1_r3_item6.png,item,item:3165,Morellonomicon,accepted,1
+game_2/t1_r4_item1.png,item,item:3157,Zhonya's Hourglass,accepted,1
+game_2/t1_r4_item2.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_2/t1_r4_item3.png,item,item:4645,Shadowflame,accepted,1
+game_2/t1_r4_item4.png,item,item:3135,Void Staff,accepted,1
+game_2/t1_r4_item5.png,item,item:3118,Malignance,accepted,1
+game_2/t1_r4_item6.png,item,item:1011,Giant's Belt,accepted,1
+game_2/t1_r5_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_2/t1_r5_item2.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_2/t1_r5_item3.png,item,item:3042,Muramana,accepted,1
+game_2/t1_r5_item4.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_2/t1_r5_item5.png,item,item:4628,Horizon Focus,accepted,1
+game_2/t1_r5_item6.png,item,item:3135,Void Staff,accepted,1
+game_2/t2_r1_item1.png,item,item:6676,The Collector,accepted,1
+game_2/t2_r1_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_2/t2_r1_item3.png,item,item:3031,Infinity Edge,accepted,1
+game_2/t2_r1_item4.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_2/t2_r1_item5.png,item,item:3091,Wit's End,accepted,1
+game_2/t2_r1_item6.png,item,item:3072,Bloodthirster,accepted,1
+game_2/t2_r2_item1.png,item,item:6697,Hubris,accepted,1
+game_2/t2_r2_item2.png,item,item:3111,Mercury's Treads,accepted,1
+game_2/t2_r2_item3.png,item,item:6333,Death's Dance,accepted,1
+game_2/t2_r2_item4.png,item,item:6692,Eclipse,accepted,1
+game_2/t2_r2_item5.png,item,item:4403,The Golden Spatula / Golden Spatula,accepted,1
+game_2/t2_r2_item6.png,item,item:2517,Endless Hunger,accepted,1
+game_2/t2_r3_item1.png,item,item:6672,Kraken Slayer,accepted,1
+game_2/t2_r3_item2.png,item,item:3087,Statikk Shiv,accepted,1
+game_2/t2_r3_item3.png,item,item:3006,Berserker's Greaves,accepted,1
+game_2/t2_r3_item4.png,item,item:3124,Guinsoo's Rageblade,accepted,1
+game_2/t2_r3_item5.png,item,item:3094,Rapid Firecannon,accepted,1
+game_2/t2_r3_item6.png,item,item:3115,Nashor's Tooth,accepted,1
+game_2/t2_r4_item1.png,item,item:3078,Trinity Force,accepted,1
+game_2/t2_r4_item2.png,item,item:3158,Ionian Boots of Lucidity,accepted,1
+game_2/t2_r4_item3.png,item,item:3042,Muramana,accepted,1
+game_2/t2_r4_item4.png,item,item:3161,Spear of Shojin,accepted,1
+game_2/t2_r4_item5.png,item,item:6694,Serylda's Grudge,accepted,1
+game_2/t2_r4_item6.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_2/t2_r5_item1.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_2/t2_r5_item2.png,item,item:6676,The Collector,accepted,1
+game_2/t2_r5_item3.png,item,item:3006,Berserker's Greaves,accepted,1
+game_2/t2_r5_item4.png,item,item:3124,Guinsoo's Rageblade,accepted,1
+game_2/t2_r5_item5.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_2/t2_r5_item6.png,item,item:3072,Bloodthirster,accepted,1
+game_3/t1_r1_item1.png,item,item:3084,Heartsteel,accepted,1
+game_3/t1_r1_item2.png,item,item:3075,Thornmail,accepted,1
+game_3/t1_r1_item3.png,item,item:3111,Mercury's Treads,accepted,1
+game_3/t1_r1_item4.png,item,item:3145,Hextech Alternator,accepted,1
+game_3/t1_r1_item6.png,item,item:1058,Needlessly Large Rod,accepted,1
+game_3/t1_r2_item1.png,item,item:3032,Yun Tal Wildarrows,accepted,1
+game_3/t1_r2_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_3/t1_r2_item3.png,item,item:3072,Bloodthirster,accepted,1
+game_3/t1_r2_item4.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_3/t1_r2_item5.png,item,item:1018,Cloak of Agility,accepted,1
+game_3/t1_r2_item6.png,item,item:1037,Pickaxe,accepted,1
+game_3/t1_r3_item1.png,item,item:3078,Trinity Force,accepted,1
+game_3/t1_r3_item2.png,item,item:3047,Plated Steelcaps,accepted,1
+game_3/t1_r3_item3.png,item,item:3742,Dead Man's Plate,accepted,1
+game_3/t1_r3_item4.png,item,item:2019,Steel Sigil,accepted,1
+game_3/t1_r3_item5.png,item,item:1037,Pickaxe,accepted,1
+game_3/t1_r3_item6.png,item,item:1036,Long Sword,accepted,1
+game_3/t1_r4_item1.png,item,item:3078,Trinity Force,accepted,1
+game_3/t1_r4_item2.png,item,item:3047,Plated Steelcaps,accepted,1
+game_3/t1_r4_item3.png,item,item:3161,Spear of Shojin,accepted,1
+game_3/t1_r4_item4.png,item,item:2019,Steel Sigil,accepted,1
+game_3/t1_r4_item5.png,item,item:3133,Caulfield's Warhammer,accepted,1
+game_3/t1_r4_item6.png,item,item:1037,Pickaxe,accepted,1
+game_3/t1_r5_item1.png,item,item:3118,Malignance,accepted,1
+game_3/t1_r5_item2.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_3/t1_r5_item3.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_3/t1_r5_item4.png,item,item:4645,Shadowflame,accepted,1
+game_3/t2_r1_item1.png,item,item:1038,B. F. Sword,accepted,1
+game_3/t2_r1_item2.png,item,item:6676,The Collector,accepted,1
+game_3/t2_r1_item3.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_3/t2_r2_item1.png,item,item:6676,The Collector,accepted,1
+game_3/t2_r2_item2.png,item,item:3111,Mercury's Treads,accepted,1
+game_3/t2_r2_item3.png,item,item:3031,Infinity Edge,accepted,1
+game_3/t2_r2_item4.png,item,item:3035,Last Whisper,accepted,1
+game_3/t2_r2_item5.png,item,item:6670,Noonquiver,accepted,1
+game_3/t2_r3_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_3/t2_r3_item2.png,item,item:3118,Malignance,accepted,1
+game_3/t2_r3_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_3/t2_r3_item4.png,item,item:4646,Stormsurge,accepted,1
+game_3/t2_r4_item1.png,item,item:6676,The Collector,accepted,1
+game_3/t2_r4_item2.png,item,item:3031,Infinity Edge,accepted,1
+game_3/t2_r4_item3.png,item,item:3006,Berserker's Greaves,accepted,1
+game_3/t2_r4_item4.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_3/t2_r4_item5.png,item,item:1038,B. F. Sword,accepted,1
+game_3/t2_r4_item6.png,item,item:1053,Vampiric Scepter,accepted,1
+game_3/t2_r5_item1.png,item,item:3084,Heartsteel,accepted,1
+game_3/t2_r5_item2.png,item,item:3070,Tear of the Goddess,accepted,1
+game_3/t2_r5_item3.png,item,item:3075,Thornmail,accepted,1
+game_3/t2_r5_item4.png,item,item:3068,Sunfire Aegis,accepted,1
+game_3/t2_r5_item5.png,item,item:1011,Giant's Belt,accepted,1
+game_4/t1_r1_item1.png,item,item:3006,Berserker's Greaves,accepted,1
+game_4/t1_r1_item2.png,item,item:3031,Infinity Edge,accepted,1
+game_4/t1_r1_item3.png,item,item:3046,Phantom Dancer,accepted,1
+game_4/t1_r1_item4.png,item,item:3094,Rapid Firecannon,accepted,1
+game_4/t1_r1_item5.png,item,item:3072,Bloodthirster,accepted,1
+game_4/t1_r1_item6.png,item,item:1053,Vampiric Scepter,accepted,1
+game_4/t1_r2_item1.png,item,item:3084,Heartsteel,accepted,1
+game_4/t1_r2_item2.png,item,item:3111,Mercury's Treads,accepted,1
+game_4/t1_r2_item3.png,item,item:3075,Thornmail,accepted,1
+game_4/t1_r2_item4.png,item,item:2504,Kaenic Rookern,accepted,1
+game_4/t1_r2_item5.png,item,item:6665,"Jak'Sho, The Protean",accepted,1
+game_4/t1_r2_item6.png,item,item:3065,Spirit Visage,accepted,1
+game_4/t1_r3_item1.png,item,item:3508,Essence Reaver,accepted,1
+game_4/t1_r3_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_4/t1_r3_item3.png,item,item:3031,Infinity Edge,accepted,1
+game_4/t1_r3_item4.png,item,item:6676,The Collector,accepted,1
+game_4/t1_r3_item5.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_4/t1_r3_item6.png,item,item:3072,Bloodthirster,accepted,1
+game_4/t1_r4_item1.png,item,item:3084,Heartsteel,accepted,1
+game_4/t1_r4_item2.png,item,item:3111,Mercury's Treads,accepted,1
+game_4/t1_r4_item3.png,item,item:3078,Trinity Force,accepted,1
+game_4/t1_r4_item4.png,item,item:3071,Black Cleaver,accepted,1
+game_4/t1_r4_item5.png,item,item:3091,Wit's End,accepted,1
+game_4/t1_r4_item6.png,item,item:3075,Thornmail,accepted,1
+game_4/t1_r5_item1.png,item,item:3032,Yun Tal Wildarrows,accepted,1
+game_4/t1_r5_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_4/t1_r5_item3.png,item,item:3031,Infinity Edge,accepted,1
+game_4/t1_r5_item4.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_4/t1_r5_item5.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_4/t1_r5_item6.png,item,item:3072,Bloodthirster,accepted,1
+game_4/t2_r1_item1.png,item,item:2503,Blackfire Torch,accepted,1
+game_4/t2_r1_item2.png,item,item:4645,Shadowflame,accepted,1
+game_4/t2_r1_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_4/t2_r1_item4.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_4/t2_r1_item5.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_4/t2_r1_item6.png,item,item:3137,Cryptbloom,accepted,1
+game_4/t2_r2_item1.png,item,item:3084,Heartsteel,accepted,1
+game_4/t2_r2_item2.png,item,item:3047,Plated Steelcaps,accepted,1
+game_4/t2_r2_item3.png,item,item:2502,Unending Despair,accepted,1
+game_4/t2_r2_item4.png,item,item:3065,Spirit Visage,accepted,1
+game_4/t2_r2_item5.png,item,item:3068,Sunfire Aegis,accepted,1
+game_4/t2_r2_item6.png,item,item:1011,Giant's Belt,accepted,1
+game_4/t2_r3_item1.png,item,item:3165,Morellonomicon,accepted,1
+game_4/t2_r3_item2.png,item,item:2530,Diadem of Songs,accepted,1
+game_4/t2_r3_item3.png,item,item:6620,Echoes of Helia,accepted,1
+game_4/t2_r3_item4.png,item,item:3065,Spirit Visage,accepted,1
+game_4/t2_r3_item5.png,item,item:3083,Warmog's Armor,accepted,1
+game_4/t2_r3_item6.png,item,item:6617,Moonstone Renewer,accepted,1
+game_4/t2_r4_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_4/t2_r4_item2.png,item,item:4646,Stormsurge,accepted,1
+game_4/t2_r4_item3.png,item,item:2503,Blackfire Torch,accepted,1
+game_4/t2_r4_item4.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_4/t2_r4_item5.png,item,item:4645,Shadowflame,accepted,1
+game_4/t2_r4_item6.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_4/t2_r5_item1.png,item,item:3118,Malignance,accepted,1
+game_4/t2_r5_item2.png,item,item:6655,Luden's Echo,accepted,1
+game_4/t2_r5_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_4/t2_r5_item4.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_4/t2_r5_item5.png,item,item:3165,Morellonomicon,accepted,1
+game_4/t2_r5_item6.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_5/t1_r1_item1.png,item,item:3118,Malignance,accepted,1
+game_5/t1_r1_item2.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_5/t1_r1_item3.png,item,item:228002,Wooglet's Witchcap,accepted,1
+game_5/t1_r1_item4.png,item,item:3165,Morellonomicon,accepted,1
+game_5/t1_r1_item5.png,item,item:1058,Needlessly Large Rod,accepted,1
+game_5/t1_r1_item6.png,item,item:4646,Stormsurge,accepted,1
+game_5/t1_r2_item1.png,item,item:3084,Heartsteel,accepted,1
+game_5/t1_r2_item2.png,item,item:3047,Plated Steelcaps,accepted,1
+game_5/t1_r2_item3.png,item,item:3075,Thornmail,accepted,1
+game_5/t1_r2_item4.png,item,item:2502,Unending Despair,accepted,1
+game_5/t1_r2_item5.png,item,item:3119,Winter's Approach,accepted,1
+game_5/t1_r2_item6.png,item,item:3065,Spirit Visage,accepted,1
+game_5/t1_r3_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_5/t1_r3_item2.png,item,item:4646,Stormsurge,accepted,1
+game_5/t1_r3_item3.png,item,item:4645,Shadowflame,accepted,1
+game_5/t1_r3_item4.png,item,item:3118,Malignance,accepted,1
+game_5/t1_r3_item5.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_5/t1_r3_item6.png,item,item:1058,Needlessly Large Rod,accepted,1
+game_5/t1_r4_item1.png,item,item:6697,Hubris,accepted,1
+game_5/t1_r4_item2.png,item,item:3158,Ionian Boots of Lucidity,accepted,1
+game_5/t1_r4_item3.png,item,item:6676,The Collector,accepted,1
+game_5/t1_r4_item4.png,item,item:3031,Infinity Edge,accepted,1
+game_5/t1_r4_item5.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_5/t1_r4_item6.png,item,item:3142,Youmuu's Ghostblade,accepted,1
+game_5/t1_r5_item1.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_5/t1_r5_item2.png,item,item:4005,Imperial Mandate,accepted,1
+game_5/t1_r5_item3.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_5/t1_r5_item4.png,item,item:3118,Malignance,accepted,1
+game_5/t1_r5_item5.png,item,item:4645,Shadowflame,accepted,1
+game_5/t1_r5_item6.png,item,item:2503,Blackfire Torch,accepted,1
+game_5/t2_r1_item1.png,item,item:3032,Yun Tal Wildarrows,accepted,1
+game_5/t2_r1_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_5/t2_r1_item3.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_5/t2_r1_item4.png,item,item:3031,Infinity Edge,accepted,1
+game_5/t2_r1_item5.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_5/t2_r1_item6.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_5/t2_r2_item1.png,item,item:3074,Ravenous Hydra,accepted,1
+game_5/t2_r2_item2.png,item,item:6676,The Collector,accepted,1
+game_5/t2_r2_item3.png,item,item:3111,Mercury's Treads,accepted,1
+game_5/t2_r2_item4.png,item,item:6697,Hubris,accepted,1
+game_5/t2_r2_item5.png,item,item:3031,Infinity Edge,accepted,1
+game_5/t2_r2_item6.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_5/t2_r3_item2.png,item,item:3157,Zhonya's Hourglass,accepted,1
+game_5/t2_r3_item4.png,item,item:4645,Shadowflame,accepted,1
+game_5/t2_r3_item5.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_5/t2_r3_item6.png,item,item:6657,Rod of Ages,accepted,1
+game_5/t2_r4_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_5/t2_r4_item2.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_5/t2_r4_item3.png,item,item:4645,Shadowflame,accepted,1
+game_5/t2_r4_item5.png,item,item:4646,Stormsurge,accepted,1
+game_5/t2_r4_item6.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_5/t2_r5_item1.png,item,item:226668,Ultra Hydra,accepted,1
+game_5/t2_r5_item2.png,item,item:3065,Spirit Visage,accepted,1
+game_5/t2_r5_item3.png,item,item:6692,Eclipse,accepted,1
+game_5/t2_r5_item4.png,item,item:6610,Sundered Sky,accepted,1
+game_5/t2_r5_item5.png,item,item:3111,Mercury's Treads,accepted,1
+game_6/t1_r1_item1.png,item,item:3006,Berserker's Greaves,accepted,1
+game_6/t1_r1_item2.png,item,item:6676,The Collector,accepted,1
+game_6/t1_r1_item3.png,item,item:3031,Infinity Edge,accepted,1
+game_6/t1_r1_item4.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_6/t1_r1_item5.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_6/t1_r1_item6.png,item,item:3072,Bloodthirster,accepted,1
+game_6/t1_r2_item1.png,item,item:3095,Stormrazor,accepted,1
+game_6/t1_r2_item2.png,item,item:3508,Essence Reaver,accepted,1
+game_6/t1_r2_item3.png,item,item:3031,Infinity Edge,accepted,1
+game_6/t1_r2_item4.png,item,item:1001,Boots,accepted,1
+game_6/t1_r2_item5.png,item,item:6676,The Collector,accepted,1
+game_6/t1_r2_item6.png,item,item:3035,Last Whisper,accepted,1
+game_6/t1_r3_item1.png,item,item:3070,Tear of the Goddess,accepted,1
+game_6/t1_r3_item2.png,item,item:3157,Zhonya's Hourglass,accepted,1
+game_6/t1_r3_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_6/t1_r3_item4.png,item,item:6655,Luden's Echo,accepted,1
+game_6/t1_r3_item5.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_6/t1_r3_item6.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_6/t1_r4_item1.png,item,item:6672,Kraken Slayer,accepted,1
+game_6/t1_r4_item2.png,item,item:6333,Death's Dance,accepted,1
+game_6/t1_r4_item3.png,item,item:3111,Mercury's Treads,accepted,1
+game_6/t1_r4_item4.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_6/t1_r4_item5.png,item,item:3091,Wit's End,accepted,1
+game_6/t1_r4_item6.png,item,item:6673,Immortal Shieldbow,accepted,1
+game_6/t1_r5_item1.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_6/t1_r5_item2.png,item,item:3009,Boots of Swiftness,accepted,1
+game_6/t1_r5_item3.png,item,item:3742,Dead Man's Plate,accepted,1
+game_6/t1_r5_item4.png,item,item:4401,Force of Nature,accepted,1
+game_6/t1_r5_item5.png,item,item:3116,Rylai's Crystal Scepter,accepted,1
+game_6/t1_r5_item6.png,item,item:3147,Haunting Guise,accepted,1
+game_6/t2_r1_item1.png,item,item:3100,Lich Bane,accepted,1
+game_6/t2_r1_item2.png,item,item:3158,Ionian Boots of Lucidity,accepted,1
+game_6/t2_r1_item3.png,item,item:3118,Malignance,accepted,1
+game_6/t2_r1_item4.png,item,item:4005,Imperial Mandate,accepted,1
+game_6/t2_r1_item5.png,item,item:3116,Rylai's Crystal Scepter,accepted,1
+game_6/t2_r1_item6.png,item,item:2508,Fated Ashes,accepted,1
+game_6/t2_r2_item1.png,item,item:3031,Infinity Edge,accepted,1
+game_6/t2_r2_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_6/t2_r2_item3.png,item,item:6676,The Collector,accepted,1
+game_6/t2_r2_item4.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_6/t2_r2_item5.png,item,item:6673,Immortal Shieldbow,accepted,1
+game_6/t2_r2_item6.png,item,item:1038,B. F. Sword,accepted,1
+game_6/t2_r3_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_6/t2_r3_item2.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_6/t2_r3_item3.png,item,item:4645,Shadowflame,accepted,1
+game_6/t2_r3_item4.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_6/t2_r3_item5.png,item,item:4646,Stormsurge,accepted,1
+game_6/t2_r3_item6.png,item,item:4630,Blighting Jewel,accepted,1
+game_6/t2_r4_item1.png,item,item:3118,Malignance,accepted,1
+game_6/t2_r4_item2.png,item,item:2031,Refillable Potion,accepted,1
+game_6/t2_r4_item3.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_6/t2_r4_item4.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_6/t2_r4_item5.png,item,item:4645,Shadowflame,accepted,1
+game_6/t2_r4_item6.png,item,item:3135,Void Staff,accepted,1
+game_6/t2_r5_item1.png,item,item:6676,The Collector,accepted,1
+game_6/t2_r5_item2.png,item,item:6697,Hubris,accepted,1
+game_6/t2_r5_item3.png,item,item:3814,Edge of Night,accepted,1
+game_6/t2_r5_item4.png,item,item:6699,Voltaic Cyclosword,accepted,1
+game_6/t2_r5_item5.png,item,item:6696,Axiom Arc,accepted,1
+game_6/t2_r5_item6.png,item,item:6694,Serylda's Grudge,accepted,1
+game_7/t1_r1_item1.png,item,item:4645,Shadowflame,accepted,1
+game_7/t1_r1_item2.png,item,item:6655,Luden's Echo,accepted,1
+game_7/t1_r1_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_7/t1_r1_item4.png,item,item:3165,Morellonomicon,accepted,1
+game_7/t1_r1_item5.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_7/t1_r1_item6.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_7/t1_r2_item1.png,item,item:6697,Hubris,accepted,1
+game_7/t1_r2_item2.png,item,item:6699,Voltaic Cyclosword,accepted,1
+game_7/t1_r2_item3.png,item,item:6676,The Collector,accepted,1
+game_7/t1_r2_item4.png,item,item:3033,Mortal Reminder,accepted,1
+game_7/t1_r2_item5.png,item,item:1038,B. F. Sword,accepted,1
+game_7/t1_r2_item6.png,item,item:3111,Mercury's Treads,accepted,1
+game_7/t1_r3_item1.png,item,item:3032,Yun Tal Wildarrows,accepted,1
+game_7/t1_r3_item2.png,item,item:6676,The Collector,accepted,1
+game_7/t1_r3_item3.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_7/t1_r3_item4.png,item,item:3094,Rapid Firecannon,accepted,1
+game_7/t1_r3_item5.png,item,item:3091,Wit's End,accepted,1
+game_7/t1_r3_item6.png,item,item:1053,Vampiric Scepter,accepted,1
+game_7/t1_r4_item1.png,item,item:3084,Heartsteel,accepted,1
+game_7/t1_r4_item2.png,item,item:3121,Fimbulwinter,accepted,1
+game_7/t1_r4_item3.png,item,item:3111,Mercury's Treads,accepted,1
+game_7/t1_r4_item4.png,item,item:2502,Unending Despair,accepted,1
+game_7/t1_r4_item5.png,item,item:3075,Thornmail,accepted,1
+game_7/t1_r4_item6.png,item,item:1011,Giant's Belt,accepted,1
+game_7/t1_r5_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_7/t1_r5_item2.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_7/t1_r5_item3.png,item,item:4628,Horizon Focus,accepted,1
+game_7/t1_r5_item4.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_7/t1_r5_item5.png,item,item:3135,Void Staff,accepted,1
+game_7/t1_r5_item6.png,item,item:4645,Shadowflame,accepted,1
+game_7/t2_r1_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_7/t2_r1_item2.png,item,item:2031,Refillable Potion,accepted,1
+game_7/t2_r1_item3.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_7/t2_r1_item4.png,item,item:3802,Lost Chapter,accepted,1
+game_7/t2_r1_item5.png,item,item:2508,Fated Ashes,accepted,1
+game_7/t2_r2_item1.png,item,item:6676,The Collector,accepted,1
+game_7/t2_r2_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_7/t2_r2_item3.png,item,item:6696,Axiom Arc,accepted,1
+game_7/t2_r2_item4.png,item,item:3031,Infinity Edge,accepted,1
+game_7/t2_r2_item5.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_7/t2_r2_item6.png,item,item:3086,Zeal,accepted,1
+game_7/t2_r3_item1.png,item,item:3121,Fimbulwinter,accepted,1
+game_7/t2_r3_item2.png,item,item:2502,Unending Despair,accepted,1
+game_7/t2_r3_item3.png,item,item:3111,Mercury's Treads,accepted,1
+game_7/t2_r3_item4.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_7/t2_r3_item5.png,item,item:3065,Spirit Visage,accepted,1
+game_7/t2_r3_item6.png,item,item:3075,Thornmail,accepted,1
+game_7/t2_r4_item1.png,item,item:3006,Berserker's Greaves,accepted,1
+game_7/t2_r4_item2.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_7/t2_r4_item3.png,item,item:3124,Guinsoo's Rageblade,accepted,1
+game_7/t2_r4_item4.png,item,item:3115,Nashor's Tooth,accepted,1
+game_7/t2_r4_item5.png,item,item:6676,The Collector,accepted,1
+game_7/t2_r4_item6.png,item,item:6675,Navori Flickerblade / Navori Flickerblades,accepted,1
+game_7/t2_r5_item1.png,item,item:6676,The Collector,accepted,1
+game_7/t2_r5_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_7/t2_r5_item3.png,item,item:3031,Infinity Edge,accepted,1
+game_7/t2_r5_item4.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_7/t2_r5_item5.png,item,item:3072,Bloodthirster,accepted,1
+game_7/t2_r5_item6.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_8/t1_r1_item1.png,item,item:3916,Oblivion Orb,accepted,1
+game_8/t1_r1_item2.png,item,item:6655,Luden's Echo,accepted,1
+game_8/t1_r1_item3.png,item,item:3118,Malignance,accepted,1
+game_8/t1_r1_item4.png,item,item:1001,Boots,accepted,1
+game_8/t1_r1_item5.png,item,item:3067,Kindlegem,accepted,1
+game_8/t1_r1_item6.png,item,item:4645,Shadowflame,accepted,1
+game_8/t1_r2_item1.png,item,item:6692,Eclipse,accepted,1
+game_8/t1_r2_item2.png,item,item:6610,Sundered Sky,accepted,1
+game_8/t1_r2_item3.png,item,item:3161,Spear of Shojin,accepted,1
+game_8/t1_r2_item4.png,item,item:3111,Mercury's Treads,accepted,1
+game_8/t1_r2_item5.png,item,item:3044,Phage,accepted,1
+game_8/t1_r2_item6.png,item,item:3067,Kindlegem,accepted,1
+game_8/t1_r3_item1.png,item,item:6692,Eclipse,accepted,1
+game_8/t1_r3_item2.png,item,item:226668,Ultra Hydra,accepted,1
+game_8/t1_r3_item3.png,item,item:3047,Plated Steelcaps,accepted,1
+game_8/t1_r3_item4.png,item,item:2021,Tunneler,accepted,1
+game_8/t1_r3_item5.png,item,item:1036,Long Sword,accepted,1
+game_8/t1_r4_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_8/t1_r4_item2.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_8/t1_r4_item3.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_8/t1_r4_item4.png,item,item:4645,Shadowflame,accepted,1
+game_8/t1_r4_item5.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_8/t1_r5_item1.png,item,item:2503,Blackfire Torch,accepted,1
+game_8/t1_r5_item2.png,item,item:1052,Amplifying Tome,accepted,1
+game_8/t1_r5_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_8/t1_r5_item4.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_8/t1_r5_item5.png,item,item:3116,Rylai's Crystal Scepter,accepted,1
+game_8/t1_r5_item6.png,item,item:4633,Riftmaker,accepted,1
+game_8/t2_r1_item1.png,item,item:3070,Tear of the Goddess,accepted,1
+game_8/t2_r1_item2.png,item,item:6655,Luden's Echo,accepted,1
+game_8/t2_r1_item3.png,item,item:3157,Zhonya's Hourglass,accepted,1
+game_8/t2_r1_item5.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_8/t2_r1_item6.png,item,item:3100,Lich Bane,accepted,1
+game_8/t2_r2_item1.png,item,item:3118,Malignance,accepted,1
+game_8/t2_r2_item2.png,item,item:2065,Shurelya's Battlesong,accepted,1
+game_8/t2_r2_item3.png,item,item:3158,Ionian Boots of Lucidity,accepted,1
+game_8/t2_r2_item4.png,item,item:4005,Imperial Mandate,accepted,1
+game_8/t2_r2_item5.png,item,item:3504,Ardent Censer,accepted,1
+game_8/t2_r2_item6.png,item,item:1028,Ruby Crystal,accepted,1
+game_8/t2_r3_item1.png,item,item:6631,Stridebreaker,accepted,1
+game_8/t2_r3_item2.png,item,item:3053,Sterak's Gage,accepted,1
+game_8/t2_r3_item3.png,item,item:3083,Warmog's Armor,accepted,1
+game_8/t2_r3_item4.png,item,item:3211,Spectre's Cowl,accepted,1
+game_8/t2_r3_item5.png,item,item:3047,Plated Steelcaps,accepted,1
+game_8/t2_r3_item6.png,item,item:3067,Kindlegem,accepted,1
+game_8/t2_r4_item1.png,item,item:3032,Yun Tal Wildarrows,accepted,1
+game_8/t2_r4_item2.png,item,item:3006,Berserker's Greaves,accepted,1
+game_8/t2_r4_item3.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_8/t2_r4_item4.png,item,item:6675,Navori Flickerblade / Navori Flickerblades,accepted,1
+game_8/t2_r4_item5.png,item,item:6672,Kraken Slayer,accepted,1
+game_8/t2_r4_item6.png,item,item:1053,Vampiric Scepter,accepted,1
+game_8/t2_r5_item1.png,item,item:3084,Heartsteel,accepted,1
+game_8/t2_r5_item2.png,item,item:3111,Mercury's Treads,accepted,1
+game_8/t2_r5_item3.png,item,item:6665,"Jak'Sho, The Protean",accepted,1
+game_8/t2_r5_item4.png,item,item:3083,Warmog's Armor,accepted,1
+game_8/t2_r5_item5.png,item,item:1028,Ruby Crystal,accepted,1
+game_8/t2_r5_item6.png,item,item:4403,The Golden Spatula / Golden Spatula,accepted,1
+game_9/t1_r1_item1.png,item,item:6696,Axiom Arc,accepted,1
+game_9/t1_r1_item2.png,item,item:6676,The Collector,accepted,1
+game_9/t1_r1_item3.png,item,item:3094,Rapid Firecannon,accepted,1
+game_9/t1_r1_item4.png,item,item:3006,Berserker's Greaves,accepted,1
+game_9/t1_r1_item5.png,item,item:3072,Bloodthirster,accepted,1
+game_9/t1_r1_item6.png,item,item:1053,Vampiric Scepter,accepted,1
+game_9/t1_r2_item1.png,item,item:3006,Berserker's Greaves,accepted,1
+game_9/t1_r2_item2.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_9/t1_r2_item3.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_9/t1_r2_item4.png,item,item:3124,Guinsoo's Rageblade,accepted,1
+game_9/t1_r2_item5.png,item,item:3302,Terminus,accepted,1
+game_9/t1_r2_item6.png,item,item:3087,Statikk Shiv,accepted,1
+game_9/t1_r3_item1.png,item,item:2503,Blackfire Torch,accepted,1
+game_9/t1_r3_item2.png,item,item:4629,Cosmic Drive,accepted,1
+game_9/t1_r3_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_9/t1_r3_item4.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_9/t1_r3_item5.png,item,item:4633,Riftmaker,accepted,1
+game_9/t1_r3_item6.png,item,item:3116,Rylai's Crystal Scepter,accepted,1
+game_9/t1_r4_item1.png,item,item:228002,Wooglet's Witchcap,accepted,1
+game_9/t1_r4_item2.png,item,item:3040,Seraph's Embrace,accepted,1
+game_9/t1_r4_item3.png,item,item:6657,Rod of Ages,accepted,1
+game_9/t1_r4_item4.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_9/t1_r4_item5.png,item,item:3116,Rylai's Crystal Scepter,accepted,1
+game_9/t1_r4_item6.png,item,item:2503,Blackfire Torch,accepted,1
+game_9/t1_r5_item1.png,item,item:6695,Serpent's Fang,accepted,1
+game_9/t1_r5_item2.png,item,item:3158,Ionian Boots of Lucidity,accepted,1
+game_9/t1_r5_item3.png,item,item:6692,Eclipse,accepted,1
+game_9/t1_r5_item4.png,item,item:6676,The Collector,accepted,1
+game_9/t1_r5_item5.png,item,item:3065,Spirit Visage,accepted,1
+game_9/t1_r5_item6.png,item,item:6609,Chempunk Chainsword,accepted,1
+game_9/t2_r1_item1.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_9/t2_r1_item2.png,item,item:3032,Yun Tal Wildarrows,accepted,1
+game_9/t2_r1_item3.png,item,item:3006,Berserker's Greaves,accepted,1
+game_9/t2_r1_item4.png,item,item:3031,Infinity Edge,accepted,1
+game_9/t2_r1_item5.png,item,item:3036,Lord Dominik's Regards,accepted,1
+game_9/t2_r1_item6.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_9/t2_r2_item1.png,item,item:6617,Moonstone Renewer,accepted,1
+game_9/t2_r2_item2.png,item,item:3107,Redemption,accepted,1
+game_9/t2_r2_item3.png,item,item:3504,Ardent Censer,accepted,1
+game_9/t2_r2_item4.png,item,item:6616,Staff of Flowing Water,accepted,1
+game_9/t2_r2_item5.png,item,item:6621,Dawncore,accepted,1
+game_9/t2_r2_item6.png,item,item:2530,Diadem of Songs,accepted,1
+game_9/t2_r3_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_9/t2_r3_item2.png,item,item:4645,Shadowflame,accepted,1
+game_9/t2_r3_item3.png,item,item:3157,Zhonya's Hourglass,accepted,1
+game_9/t2_r3_item4.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_9/t2_r3_item5.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_9/t2_r3_item6.png,item,item:4646,Stormsurge,accepted,1
+game_9/t2_r4_item1.png,item,item:3006,Berserker's Greaves,accepted,1
+game_9/t2_r4_item2.png,item,item:6672,Kraken Slayer,accepted,1
+game_9/t2_r4_item3.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_9/t2_r4_item4.png,item,item:3031,Infinity Edge,accepted,1
+game_9/t2_r4_item5.png,item,item:3072,Bloodthirster,accepted,1
+game_9/t2_r4_item6.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_9/t2_r5_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_9/t2_r5_item2.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_9/t2_r5_item3.png,item,item:3152,Hextech Rocketbelt,accepted,1
+game_9/t2_r5_item4.png,item,item:3118,Malignance,accepted,1
+game_9/t2_r5_item5.png,item,item:4645,Shadowflame,accepted,1
+game_9/t2_r5_item6.png,item,item:4646,Stormsurge,accepted,1
+game_10/t1_r1_item1.png,item,item:3302,Terminus,accepted,1
+game_10/t1_r1_item2.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_10/t1_r1_item3.png,item,item:3006,Berserker's Greaves,accepted,1
+game_10/t1_r1_item4.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_10/t1_r1_item5.png,item,item:3072,Bloodthirster,accepted,1
+game_10/t1_r1_item6.png,item,item:3087,Statikk Shiv,accepted,1
+game_10/t1_r2_item1.png,item,item:3124,Guinsoo's Rageblade,accepted,1
+game_10/t1_r2_item2.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_10/t1_r2_item3.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_10/t1_r2_item4.png,item,item:3091,Wit's End,accepted,1
+game_10/t1_r2_item5.png,item,item:3072,Bloodthirster,accepted,1
+game_10/t1_r2_item6.png,item,item:3302,Terminus,accepted,1
+game_10/t1_r3_item1.png,item,item:2504,Kaenic Rookern,accepted,1
+game_10/t1_r3_item2.png,item,item:3748,Titanic Hydra,accepted,1
+game_10/t1_r3_item3.png,item,item:3075,Thornmail,accepted,1
+game_10/t1_r3_item4.png,item,item:3084,Heartsteel,accepted,1
+game_10/t1_r3_item5.png,item,item:3068,Sunfire Aegis,accepted,1
+game_10/t1_r3_item6.png,item,item:3111,Mercury's Treads,accepted,1
+game_10/t1_r4_item1.png,item,item:3072,Bloodthirster,accepted,1
+game_10/t1_r4_item2.png,item,item:6333,Death's Dance,accepted,1
+game_10/t1_r4_item3.png,item,item:3053,Sterak's Gage,accepted,1
+game_10/t1_r4_item4.png,item,item:3091,Wit's End,accepted,1
+game_10/t1_r4_item5.png,item,item:3074,Ravenous Hydra,accepted,1
+game_10/t1_r4_item6.png,item,item:3006,Berserker's Greaves,accepted,1
+game_10/t1_r5_item1.png,item,item:3032,Yun Tal Wildarrows,accepted,1
+game_10/t1_r5_item2.png,item,item:3046,Phantom Dancer,accepted,1
+game_10/t1_r5_item3.png,item,item:2523,Hexoptics C44,accepted,1
+game_10/t1_r5_item4.png,item,item:3031,Infinity Edge,accepted,1
+game_10/t1_r5_item5.png,item,item:6672,Kraken Slayer,accepted,1
+game_10/t1_r5_item6.png,item,item:3072,Bloodthirster,accepted,1
+game_10/t2_r1_item1.png,item,item:6653,Liandry's Torment / Liandry's Anguish,accepted,1
+game_10/t2_r1_item2.png,item,item:3143,Randuin's Omen,accepted,1
+game_10/t2_r1_item3.png,item,item:3116,Rylai's Crystal Scepter,accepted,1
+game_10/t2_r1_item4.png,item,item:3742,Dead Man's Plate,accepted,1
+game_10/t2_r1_item5.png,item,item:3083,Warmog's Armor,accepted,1
+game_10/t2_r1_item6.png,item,item:3009,Boots of Swiftness,accepted,1
+game_10/t2_r2_item1.png,item,item:4645,Shadowflame,accepted,1
+game_10/t2_r2_item2.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_10/t2_r2_item3.png,item,item:2522,Actualizer,accepted,1
+game_10/t2_r2_item4.png,item,item:6655,Luden's Echo,accepted,1
+game_10/t2_r2_item5.png,item,item:3100,Lich Bane,accepted,1
+game_10/t2_r2_item6.png,item,item:3094,Rapid Firecannon,accepted,1
+game_10/t2_r3_item1.png,item,item:6676,The Collector,accepted,1
+game_10/t2_r3_item2.png,item,item:3074,Ravenous Hydra,accepted,1
+game_10/t2_r3_item3.png,item,item:6697,Hubris,accepted,1
+game_10/t2_r3_item4.png,item,item:6699,Voltaic Cyclosword,accepted,1
+game_10/t2_r3_item5.png,item,item:3158,Ionian Boots of Lucidity,accepted,1
+game_10/t2_r3_item6.png,item,item:3814,Edge of Night,accepted,1
+game_10/t2_r4_item1.png,item,item:6655,Luden's Echo,accepted,1
+game_10/t2_r4_item2.png,item,item:3089,Rabadon's Deathcap,accepted,1
+game_10/t2_r4_item3.png,item,item:3020,Sorcerer's Shoes,accepted,1
+game_10/t2_r4_item4.png,item,item:4646,Stormsurge,accepted,1
+game_10/t2_r4_item5.png,item,item:4645,Shadowflame,accepted,1
+game_10/t2_r4_item6.png,item,item:3135,Void Staff,accepted,1
+game_10/t2_r5_item1.png,item,item:3006,Berserker's Greaves,accepted,1
+game_10/t2_r5_item2.png,item,item:3153,Blade of The Ruined King,accepted,1
+game_10/t2_r5_item3.png,item,item:3085,Runaan's Hurricane,accepted,1
+game_10/t2_r5_item4.png,item,item:6672,Kraken Slayer,accepted,1
+game_10/t2_r5_item5.png,item,item:3124,Guinsoo's Rageblade,accepted,1
+game_10/t2_r5_item6.png,item,item:3091,Wit's End,accepted,1

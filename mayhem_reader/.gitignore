@@ -1,0 +1,11 @@
+# Screenshots show other players' Riot IDs. Raw data stays local, sample/ holds the shareable part.
+data/*
+!data/README.md
+debug/
+
+# Python and editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store

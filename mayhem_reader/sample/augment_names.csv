@@ -1,0 +1,40 @@
+crop_file,game,augment_slot,symbol_color,my_guess,how_sure,still_possible,true_name
+game_1/t1_r1_augment1.png,game 1,1,beige,Shrink Engine,only possible name,Shrink Engine,Shrink Engine
+game_1/t1_r1_augment2.png,game 1,2,beige,Phenomenal Evil,only possible name,Phenomenal Evil,Phenomenal Evil
+game_1/t1_r1_augment3.png,game 1,3,beige,Flashy,only possible name,Flashy,Flashy
+game_1/t1_r1_augment4.png,game 1,4,purple,Ult Bot,2 names possible,Ult Bot | Ultimate Revolution,Ult Bot
+game_2/t1_r1_augment1.png,game 2,1,purple,Can't Touch This,only possible name,Can't Touch This,Can't Touch This
+game_2/t1_r1_augment2.png,game 2,2,blue,Upgrade Collector,3 names possible,ADAPt | EscAPADe | Upgrade Collector,Upgrade Collector
+game_2/t1_r1_augment3.png,game 2,3,beige,Critical Rhythm,4 names possible,Critical Rhythm | Get Excited | Marksmage | Pursuit of Power,Critical Rhythm
+game_2/t1_r1_augment4.png,game 2,4,beige,Donation,only possible name,Donation,Donation
+game_3/t1_r1_augment1.png,game 3,1,beige,Quest: Steel Your Heart,only possible name,Quest: Steel Your Heart,Quest: Steel Your Heart
+game_3/t1_r1_augment2.png,game 3,2,blue,Dive Bomber,only possible name,Dive Bomber,Dive Bomber
+game_3/t1_r1_augment3.png,game 3,3,purple,Archmage,2 names possible,Archmage | Eureka,Archmage
+game_4/t1_r1_augment1.png,game 4,1,beige,Soul Siphon,only possible name,Soul Siphon,Soul Siphon
+game_4/t1_r1_augment2.png,game 4,2,beige,Upgrade Infinity Edge,3 names possible,Upgrade Infinity Edge | Upgrade Sundered Sky | Vulnerability,Upgrade Infinity Edge
+game_4/t1_r1_augment3.png,game 4,3,beige,Critical Rhythm,4 names possible,Critical Rhythm | Get Excited | Marksmage | Pursuit of Power,Critical Rhythm
+game_4/t1_r1_augment4.png,game 4,4,beige,Donation,only possible name,Donation,Donation
+game_5/t1_r1_augment1.png,game 5,1,beige,Soul Eater,2 names possible,Soul Eater | Tank Engine,Soul Eater
+game_5/t1_r1_augment2.png,game 5,2,purple,Quest: Wooglet's Witchcap,2 names possible,Quest: Urf's Champion | Quest: Wooglet's Witchcap,Quest: Wooglet's Witchcap
+game_5/t1_r1_augment3.png,game 5,3,purple,Fey Magic,only possible name,Fey Magic,Fey Magic
+game_5/t1_r1_augment4.png,game 5,4,purple,Ult Bot,2 names possible,Ult Bot | Ultimate Revolution,Ult Bot
+game_6/t1_r1_augment1.png,game 6,1,beige,Critical Missile,only possible name,Critical Missile,Critical Missile
+game_6/t1_r1_augment2.png,game 6,2,beige,Upgrade Infinity Edge,3 names possible,Upgrade Infinity Edge | Upgrade Sundered Sky | Vulnerability,Upgrade Infinity Edge
+game_6/t1_r1_augment3.png,game 6,3,purple,Jeweled Gauntlet,only possible name,Jeweled Gauntlet,Jeweled Gauntlet
+game_6/t1_r1_augment4.png,game 6,4,beige,Magic Missile,only possible name,Magic Missile,Magic Missile
+game_7/t1_r1_augment1.png,game 7,1,purple,Cruelty,only possible name,Cruelty,Cruelty
+game_7/t1_r1_augment2.png,game 7,2,beige,It's Killing Time,only possible name,It's Killing Time,It's Killing Time
+game_7/t1_r1_augment3.png,game 7,3,blue,Witchful Thinking,only possible name,Witchful Thinking,Witchful Thinking
+game_7/t1_r1_augment4.png,game 7,4,beige,Donation,only possible name,Donation,Donation
+game_8/t1_r1_augment1.png,game 8,1,purple,Jeweled Gauntlet,only possible name,Jeweled Gauntlet,Jeweled Gauntlet
+game_8/t1_r1_augment2.png,game 8,2,blue,Twin Fire,2 names possible,Twin Fire | Zealot,Twin Fire
+game_8/t1_r1_augment3.png,game 8,3,beige,Warlock Juicebox,only possible name,Warlock Juicebox,Warlock Juicebox
+game_8/t1_r1_augment4.png,game 8,4,blue,Homeguard,only possible name,Homeguard,Homeguard
+game_9/t1_r1_augment1.png,game 9,1,purple,Scopiest Weapons,only possible name,Scopiest Weapons,Scopiest Weapons
+game_9/t1_r1_augment2.png,game 9,2,purple,Quest: Wooglet's Witchcap,2 names possible,Quest: Urf's Champion | Quest: Wooglet's Witchcap,Quest: Wooglet's Witchcap
+game_9/t1_r1_augment3.png,game 9,3,blue,Goredrink,only possible name,Goredrink,Goredrink
+game_9/t1_r1_augment4.png,game 9,4,beige,It's Critical,only possible name,It's Critical,It's Critical
+game_10/t1_r1_augment1.png,game 10,1,blue,Scoped Weapons,only possible name,Scoped Weapons,Scoped Weapons
+game_10/t1_r1_augment2.png,game 10,2,beige,Scopier Weapons,only possible name,Scopier Weapons,Scopier Weapons
+game_10/t1_r1_augment3.png,game 10,3,beige,Warlock Juicebox,only possible name,Warlock Juicebox,Warlock Juicebox
+game_10/t1_r1_augment4.png,game 10,4,purple,Double Tap,2 names possible,Double Tap | Dual Wield,Double Tap

@@ -1,0 +1,39 @@
+name: mayhem_reader
+
+on:
+  push:
+    paths:
+      - "mayhem_reader/**"
+      - ".github/workflows/mayhem_reader.yml"
+  pull_request:
+    paths:
+      - "mayhem_reader/**"
+      - ".github/workflows/mayhem_reader.yml"
+
+defaults:
+  run:
+    working-directory: mayhem_reader
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: mayhem_reader/requirements.txt
+      - name: Install the pinned packages
+        run: pip install -r requirements.txt
+      - name: Lint
+        run: python -m pyflakes src tests
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run the notebook on sample/
+        if: hashFiles('mayhem_reader/sample/crops/index.csv') != ''
+        run: jupyter nbconvert --to notebook --execute notebooks/pipeline.ipynb --output-dir /tmp --ExecutePreprocessor.timeout=900

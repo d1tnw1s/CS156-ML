@@ -1,0 +1,30 @@
+{
+  "_comment": "Pixel layout of the Korean client's post game scoreboard (점수판 tab), measured on 20261007a_score.png. Every box is [x0, y0, width, height]. Slot boxes use y0 relative to the top of a player row.",
+  "calibration": {"source": "20261007a_score.png", "width": 2104, "height": 1432},
+  "anchor": {"box": [85, 345, 470, 43], "file": "anchor_tabbar.png", "min_score": 0.80},
+  "tabs": {"underline_y": 384, "underline_h": 2,
+           "spans": {"scoreboard": [70, 185], "overview": [195, 275], "stats": [285, 380],
+                     "graphs": [390, 490], "runes": [505, 560]}},
+  "team_row_tops": {"1": 542, "2": 976},
+  "row_pitch": 70,
+  "rows_per_team": 5,
+  "slots": {
+    "spell":    [[118, -2, 26, 26], [118, 24, 26, 26]],
+    "champion": [[211, -7, 65, 65]],
+    "augment":  [[584, 0, 48, 48], [638, 0, 48, 48], [692, 0, 48, 48], [746, 0, 48, 48], [800, 0, 48, 48]],
+    "item":     [[872, 2, 46, 46], [920, 2, 46, 46], [970, 2, 46, 46], [1020, 2, 46, 46], [1070, 2, 46, 46], [1120, 2, 46, 46]]
+  },
+  "text": {
+    "level": [150, 4, 55, 40],
+    "kda":   [1200, 6, 210, 40],
+    "gold":  [1435, 6, 125, 40]
+  },
+  "name_box": [280, 5, 280, 40],
+  "header_box": [40, 170, 1060, 120],
+  "champion_circle": {"center": [32.5, 32.5], "art_radius": 28},
+  "augment_frame_px": 2,
+  "frame_colors": {"gray": [91, 90, 86], "purple": [160, 81, 193]},
+  "item_border": {"x": [870, 871], "color": [68, 56, 26]},
+  "empty_std_threshold": 15.0,
+  "me_gold_threshold": 0.02
+}
