@@ -269,24 +269,24 @@ class Renderer:
             cy, cx = (h - 1) / 2, (w - 1) / 2
             self.mask = (yy - cy) ** 2 + (xx - cx) ** 2 <= self.cfg["circle"] ** 2
 
-    def _view(self, img: np.ndarray) -> np.ndarray:
-        """Pick the pixels that get compared."""
+    def _pixels(self, img: np.ndarray) -> np.ndarray:
+        """The pixels that get compared, inside the circle or the inset, as one flat vector."""
         if self.mask is not None:
-            return standardize(img[self.mask])
+            return img[self.mask].astype(np.float32).ravel()
         k = self.cfg.get("inset", 0)
         if k:
             img = img[k:img.shape[0] - k, k:img.shape[1] - k]
-        return standardize(img)
+        return img.astype(np.float32).ravel()
 
-    def crop_vector(self, crop: np.ndarray) -> np.ndarray:
-        """A crop as a standardized vector (augments drop the frame and go gray)."""
+    def crop_view(self, crop: np.ndarray) -> np.ndarray:
+        """A crop's compared pixels before standardizing (augments drop the frame and go gray)."""
         if self.slot == "augment":
             f = self.cfg["frame"]
             crop = to_gray(crop[f:crop.shape[0] - f, f:crop.shape[1] - f])
-        return self._view(crop)
+        return self._pixels(crop)
 
-    def ref_vector(self, rgba: np.ndarray, scale: int) -> np.ndarray:
-        """A reference icon drawn the way the client draws it, at scale px, as a standardized vector."""
+    def ref_view(self, rgba: np.ndarray, scale: int) -> np.ndarray:
+        """A reference icon drawn the way the client draws it, at scale px, before standardizing."""
         h, w = self.cfg["view"]
         rgb = composite(rgba, self.bg)
         drawn = resize(rgb, (scale, scale))
@@ -294,7 +294,15 @@ class Renderer:
             drawn, pad = to_gray(drawn), float(to_gray(np.asarray(self.bg, np.float32)[None, None])[0, 0])
         else:
             pad = 0.0
-        return self._view(center_fit(drawn, h, w, pad))
+        return self._pixels(center_fit(drawn, h, w, pad))
+
+    def crop_vector(self, crop: np.ndarray) -> np.ndarray:
+        """A crop as a standardized vector."""
+        return standardize(self.crop_view(crop))
+
+    def ref_vector(self, rgba: np.ndarray, scale: int) -> np.ndarray:
+        """A drawn reference icon as a standardized vector."""
+        return standardize(self.ref_view(rgba, scale))
 
 
 def glyph_tint(crop: np.ndarray, frame: str, frame_px: int = 2) -> str:
@@ -517,12 +525,17 @@ def calibrate(slot: str, crops: list[np.ndarray], images: list[np.ndarray], cali
     return best
 
 
-def naive_distances(slot: str, crops: list[np.ndarray], images: list[np.ndarray]) -> np.ndarray:
-    """Condition 1. Euclidean distance between raw RGB pixels, official icon resized to the crop size."""
+def naive_vectors(slot: str, crops: list[np.ndarray], images: list[np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
+    """Condition 1's raw RGB vectors: crops as they are, official icons resized to the crop size."""
     cw, ch = RENDER[slot]["crop"]
     X = np.stack([c.ravel() for c in crops])
     R = np.stack([resize(img[..., :3].astype(np.float32), (cw, ch), Image.BILINEAR).ravel() for img in images])
-    return euclidean(X, R)
+    return X, R
+
+
+def naive_distances(slot: str, crops: list[np.ndarray], images: list[np.ndarray]) -> np.ndarray:
+    """Condition 1. Euclidean distance between raw RGB pixels, official icon resized to the crop size."""
+    return euclidean(*naive_vectors(slot, crops, images))
 
 
 def rendered_distances(fit: Fit) -> np.ndarray:

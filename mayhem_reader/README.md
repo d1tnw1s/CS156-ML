@@ -16,10 +16,19 @@ cd CS156-ML/mayhem_reader
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-jupyter nbconvert --to notebook --execute --inplace notebooks/pipeline.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/pipeline.ipynb
 ```
 
 Or open `notebooks/pipeline.ipynb` in Jupyter or VS Code and run all cells. It reruns the matcher on `sample/`, scores it against the review labels, rewrites `results/` and `figures/`, and computes every number the writeup quotes. It takes about a minute.
+
+## The math
+
+The notebook derives four results and checks each one on the data.
+
+1. **Linear algebra** (section 3). Distance between standardized vectors equals the square root of 2 minus twice the correlation, so condition 2 is one matrix product. Checked against SciPy's pairwise distances and scikit-learn's 1 nearest neighbor classifier.
+2. **Multivariate calculus** (section 4). The least squares gain and offset between a crop and an icon, solved in closed form with the Hessian. It splits naive's distance into shape, contrast and brightness, which shows why naive fails on augments. Checked against numpy's least squares solver and a table that switches the drawing and the fit on and off.
+3. **Bayesian statistics** (section 6). Condition 3 is Bayes rule with a flat prior over the Mayhem list and an all or nothing likelihood. The flat posterior predicts the name accuracy before any hovering, as a Poisson binomial distribution. Checked by computing Bayes rule over the whole list for every crop.
+4. **The binomial model and the Beta posterior** (section 7). Lower bounds on accuracy after zero errors, from the exact binomial tail, a flat Beta prior and Wilson's interval, and why they differ. All of them reduce to the rule of three or close to it.
 
 ## What's in the repo
 

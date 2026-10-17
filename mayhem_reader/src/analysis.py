@@ -12,6 +12,20 @@ the files in the data folder, so every number the writeup quotes comes from code
     names_left_summary   how many augment names each step of condition 3 leaves
     expected_single_pick accuracy of the single pick if ties between identical icons are coin flips
     beta_lower_bound     Bayesian lower bound on accuracy, next to Wilson's interval
+
+The four derivations in the notebook each get a numeric check here.
+
+    distance_identity    1. distance between standardized vectors against sqrt(2 - 2 * correlation)
+    gain_offset_fit      2. least squares gain and offset in closed form (gain_offset_lstsq solves it numerically)
+    naive_split          2. naive's squared distance as shape + contrast + brightness
+    naive_failures       2. that split for every crop naive gets wrong
+    gain_offset_ablation 2. drawing and gain/offset fitting switched on and off, a 2 x 2 table
+    bayes_posterior      3. Bayes rule over the whole pool for every crop, against condition 3's names left
+    hits_distribution    3. Poisson binomial distribution of right single picks
+    hits_p_value         3. how surprising a measured number of right picks is under that distribution
+    zero_error_bounds    4. every lower bound on accuracy after n right out of n, in closed form
+    accuracy_bounds      4. the same bounds for any x right out of n, from the Beta and normal quantiles
+    icon_level           4. accuracy counted once per distinct icon, the n for the cautious bound
 """
 
 from __future__ import annotations
@@ -23,6 +37,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+import evaluate
 import match
 import review_page
 
@@ -231,3 +246,334 @@ def beta_lower_bound(successes: int, n: int, conf: float = 0.95, prior: tuple[fl
     from scipy.stats import beta
     a, b = prior
     return float(beta.ppf(1.0 - conf, a + successes, b + n - successes))
+
+
+def icon_level(records: list[dict]) -> dict[str, tuple[int, int]]:
+    """Accuracy counted once per distinct icon instead of once per crop.
+
+    The same icon shows up in many crops, and a matcher that gets an icon wrong gets every copy
+    of it wrong. So an icon counts as right only if every crop of it is right. records are
+    evaluate's per crop records for one condition. Returns icon type -> (icons right, icons),
+    plus "all".
+    """
+    by_icon = defaultdict(list)
+    for r in records:
+        by_icon[(r["slot_type"], r["label"])].append(bool(r["correct"]))
+    out = defaultdict(lambda: [0, 0])
+    for (slot, _), oks in by_icon.items():
+        for key in (slot, "all"):
+            out[key][0] += all(oks)
+            out[key][1] += 1
+    return {k: (v[0], v[1]) for k, v in out.items()}
+
+
+# ---------------------------------------------------------------- derivation 1
+
+def _best_time(fn, repeats: int = 3):
+    """Run fn a few times, return its result and the fastest time."""
+    best, out = float("inf"), None
+    for _ in range(repeats):
+        t = time.perf_counter()
+        out = fn()
+        best = min(best, time.perf_counter() - t)
+    return out, best
+
+
+def distance_identity(result: match.SlotResult, max_crops: int = 150, seed: int = 0) -> dict:
+    """Derivation 1 on real vectors. Distances computed pair by pair against sqrt(2 - 2 * correlation).
+
+    Uses a fixed random sample of up to max_crops crops against every reference icon, checks
+    that the nearest icon and the most correlated icon belong to the same class, and times
+    both ways (fastest of three runs).
+    """
+    from scipy.spatial.distance import cdist
+
+    X = result.fit.crop_vectors.astype(np.float64)
+    R = result.fit.ref_vectors.astype(np.float64)
+    if len(X) > max_crops:
+        X = X[np.sort(np.random.default_rng(seed).choice(len(X), max_crops, replace=False))]
+    direct, t_pairs = _best_time(lambda: cdist(X, R))
+    S, t_matrix = _best_time(lambda: X @ R.T)
+    via_corr = np.sqrt(np.maximum(2.0 - 2.0 * S, 0.0))
+    same = result.ref_class[direct.argmin(axis=1)] == result.ref_class[S.argmax(axis=1)]
+    return {"slot": result.slot, "crops": len(X), "references": len(R), "dims": R.shape[1],
+            "max_abs_difference": float(np.abs(direct - via_corr).max()), "same_class": float(same.mean()),
+            "seconds_pair_by_pair": t_pairs, "seconds_matrix_product": t_matrix}
+
+
+# ---------------------------------------------------------------- derivation 2
+
+@dataclass
+class GainOffsetFit:
+    gain: float       # a*, the contrast factor
+    offset: float     # b*, the brightness shift
+    rho: float        # Pearson correlation of crop and reference
+    residual: float   # L* = total * (1 - rho^2)
+    total: float      # the crop's total squared deviation from its own mean
+
+
+def _flat(v) -> np.ndarray:
+    return np.asarray(v, np.float64).ravel()
+
+
+def gain_offset_fit(x, r) -> GainOffsetFit:
+    """Derivation 2. Least squares gain a and offset b for x = a * r + b, from the closed form.
+
+    b* = mean(x) - a* mean(r), a* = r_c . x_c / |r_c|^2, and the leftover error is
+    |x_c|^2 (1 - rho^2), where x_c and r_c are x and r minus their means.
+    """
+    x, r = _flat(x), _flat(r)
+    xc, rc = x - x.mean(), r - r.mean()
+    gain = float(rc @ xc / (rc @ rc))
+    rho = float(rc @ xc / (np.linalg.norm(rc) * np.linalg.norm(xc)))
+    total = float(xc @ xc)
+    return GainOffsetFit(gain, float(x.mean() - gain * r.mean()), rho, total * (1.0 - rho ** 2), total)
+
+
+def gain_offset_lstsq(x, r) -> tuple[float, float, float]:
+    """The same fit solved numerically, numpy's lstsq on the design matrix [r, 1]. Returns a, b, residual."""
+    x, r = _flat(x), _flat(r)
+    A = np.column_stack([r, np.ones_like(r)])
+    (a, b), *_ = np.linalg.lstsq(A, x, rcond=None)
+    return float(a), float(b), float(np.sum((x - A @ np.array([a, b])) ** 2))
+
+
+def naive_split(x, r) -> dict:
+    """Derivation 2. Naive's squared distance, split exactly into shape, contrast and brightness.
+
+    |x - r|^2 = |x_c|^2 (1 - rho^2) + (a* - 1)^2 |r_c|^2 + d (mean(x) - mean(r))^2
+    """
+    x, r = _flat(x), _flat(r)
+    fit = gain_offset_fit(x, r)
+    rc = r - r.mean()
+    return {"shape": fit.residual, "contrast": (fit.gain - 1.0) ** 2 * float(rc @ rc),
+            "brightness": x.size * float(x.mean() - r.mean()) ** 2,
+            "distance_squared": float(np.sum((x - r) ** 2)), "gain": fit.gain, "rho": fit.rho}
+
+
+def _rendered_rows(result: match.SlotResult) -> list[dict]:
+    """Condition 2's prediction rows, one per crop, in crop order."""
+    return [p for p in result.preds if p["condition"] == "rendered"]
+
+
+def naive_failures(result: match.SlotResult, truth: dict[str, str]) -> list[dict]:
+    """Naive's distance split for every labeled crop it gets wrong, for the right icon and for naive's pick.
+
+    truth maps crop_file to the true class. The right class's member closest under naive's
+    distance stands for the right icon.
+    """
+    X, R = (a.astype(np.float64) for a in match.naive_vectors(result.slot, result.crops, result.images))
+    d2 = match.euclidean(X, R) ** 2
+    pick = d2.argmin(axis=1)
+    index_of = {c["class_id"]: k for k, c in enumerate(result.classes)}
+    rows = []
+    for i, p in enumerate(_rendered_rows(result)):
+        right = index_of.get(truth.get(p["crop_file"], ""))
+        if right is None or result.ref_class[pick[i]] == right:
+            continue
+        members = np.flatnonzero(result.ref_class == right)
+        good = members[d2[i, members].argmin()]
+        a, b = naive_split(X[i], R[good]), naive_split(X[i], R[pick[i]])
+        rows.append({"crop_file": p["crop_file"], "crop_index": i, "right_ref": int(good), "pick_ref": int(pick[i]),
+                     **{f"right_{k}": a[k] for k in ("shape", "contrast", "brightness", "gain", "rho")},
+                     **{f"pick_{k}": b[k] for k in ("shape", "contrast", "brightness", "gain", "rho")}})
+    return rows
+
+
+def _standardize_rows(A: np.ndarray) -> np.ndarray:
+    A = A - A.mean(axis=1, keepdims=True)
+    return A / np.linalg.norm(A, axis=1, keepdims=True)
+
+
+def gain_offset_ablation(result: match.SlotResult, truth: dict[str, str]) -> dict:
+    """Accuracy with the drawing step and the gain/offset fit each switched on or off.
+
+    raw, fixed            condition 1, raw pixels with gain 1 and offset 0
+    raw, best fit         raw pixels, standardized, which by derivation 2 fits the best gain and offset per pair
+    drawn, fixed          the client style drawing of condition 2, compared without standardizing
+    drawn, best fit       condition 2
+
+    The two corner cells come from the prediction rows, so they match the accuracy table.
+    """
+    X, R = (a.astype(np.float64) for a in match.naive_vectors(result.slot, result.crops, result.images))
+    raw_fit = result.ref_class[(_standardize_rows(X) @ _standardize_rows(R).T).argmax(axis=1)]
+    rend = result.fit.renderer
+    Xd = np.stack([rend.crop_view(c) for c in result.crops]).astype(np.float64)
+    Rd = np.stack([rend.ref_view(img, result.fit.scale) for img in result.images]).astype(np.float64)
+    drawn_fixed = result.ref_class[match.euclidean(Xd, Rd).argmin(axis=1)]
+
+    index_of = {c["class_id"]: k for k, c in enumerate(result.classes)}
+    naive = {p["crop_file"]: p["pred_class"] for p in result.preds if p["condition"] == "naive"}
+    rendered = _rendered_rows(result)
+    keep = [i for i, p in enumerate(rendered) if truth.get(p["crop_file"]) in index_of]
+    files = [rendered[i]["crop_file"] for i in keep]
+    right = np.array([index_of[truth[f]] for f in files])
+
+    def share(pred) -> float:
+        return float(np.mean(np.asarray(pred) == right)) if keep else float("nan")
+
+    return {"slot": result.slot, "crops": len(keep),
+            "raw, fixed": share([index_of[naive[f]] for f in files]),
+            "raw, best fit": share(raw_fit[keep]),
+            "drawn, fixed": share(drawn_fixed[keep]),
+            "drawn, best fit": share([index_of[rendered[i]["pred_class"]] for i in keep])}
+
+
+def fig_naive_split(plt, rows: list[dict], dest, slot: str = "augment", colors=("#eb6834", "#2a78d6")) -> None:
+    """Median shape, contrast and brightness parts of naive's distance, right icon against naive's pick."""
+    parts = ["shape", "contrast", "brightness"]
+    right = [float(np.median([r[f"right_{k}"] for r in rows])) / 1e6 for k in parts]
+    pick = [float(np.median([r[f"pick_{k}"] for r in rows])) / 1e6 for k in parts]
+    fig, ax = plt.subplots(figsize=(6.4, 2.9))
+    y = np.arange(len(parts))
+    h = 0.32
+    for vals, off, color, label in ((right, -h / 2 - 0.02, colors[0], "the right icon"),
+                                    (pick, h / 2 + 0.02, colors[1], "naive's pick")):
+        ax.barh(y + off, vals, height=h, color=color, label=label, zorder=2)
+        for yy, v in zip(y, vals):
+            ax.annotate(f"{v:.1f}", (v, yy + off), xytext=(4, 0), textcoords="offset points",
+                        va="center", fontsize=8, color="#0b0b0b")
+    ax.set_yticks(y)
+    ax.set_yticklabels([r"shape  $\Vert x_c\Vert^2(1-\rho^2)$", r"contrast  $(a^*-1)^2\Vert r_c\Vert^2$",
+                        r"brightness  $d\,(\bar{x}-\bar{r})^2$"])
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(right + pick) * 1.15)
+    ax.set_xlabel("median over the crops naive gets wrong, millions")
+    ax.legend(loc="lower right", fontsize=8)
+    ax.set_title(f"Why naive picks the wrong {slot} ({len(rows)} crops)", loc="left")
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    fig.savefig(dest, dpi=200)
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------- derivation 3
+
+def bayes_posterior(result: match.SlotResult, pool: list[dict]) -> list[dict]:
+    """Derivation 3 the long way. Bayes rule over every enabled augment in the pool, for every crop.
+
+    prior       1 / N for each of the N enabled augments on the wiki list
+    likelihood  1 if the augment is drawn with the crop's picture class (condition 2's pick) and
+                its tier matches the symbol color, else 0
+    posterior   prior times likelihood, divided by their sum (the evidence)
+
+    Returns one row per crop with the evidence, the posterior's support and its largest value,
+    next to the names condition 3 left. When no augment fits, the evidence is 0 and Bayes rule
+    has nothing to normalize.
+    """
+    index_of = {c["class_id"]: k for k, c in enumerate(result.classes)}
+    classes_of = defaultdict(set)
+    for k, pairs in match.pool_by_class(pool, result.refs, result.ref_class).items():
+        for pair in pairs:
+            classes_of[pair].add(k)
+    hypotheses = list(dict.fromkeys((p["name"], p["rarity"]) for p in pool))
+    prior = np.full(len(hypotheses), 1.0 / len(hypotheses))
+    rows = []
+    for p in result.preds:
+        if p["condition"] != "context":
+            continue
+        k, shown = index_of[p["pred_class"]], match.TINT_RARITY.get(p["glyph_tint"], "")
+        likelihood = np.array([float(k in classes_of[(name, rarity)] and rarity in (shown, ""))
+                               for name, rarity in hypotheses])
+        evidence = float(likelihood @ prior)
+        posterior = likelihood * prior / evidence if evidence > 0 else np.zeros_like(prior)
+        support = {match.pool_key(name) for (name, _), q in zip(hypotheses, posterior) if q > 0}
+        listed = {match.pool_key(n) for n in p.get("names_left_list", "").split("|") if n.strip()}
+        rows.append({"crop_file": p["crop_file"], "evidence": evidence, "support": len(support),
+                     "max_posterior": float(posterior.max()), "names_left": int(p["names_left"]),
+                     "same_names": support == listed})
+    return rows
+
+
+def hits_distribution(names_left: list[int]) -> dict:
+    """Derivation 3. How many single picks come out right if every crop is a coin with p = 1 / names left.
+
+    A sum of independent Bernoulli variables with different p follows a Poisson binomial
+    distribution. Its pmf comes from convolving the crops in one at a time. Crops with no
+    name left can't be right.
+    """
+    ps = np.array([1.0 / int(k) if int(k) > 0 else 0.0 for k in names_left])
+    pmf = np.array([1.0])
+    for p in ps:
+        pmf = np.convolve(pmf, [1.0 - p, p])
+    cdf = np.cumsum(pmf)
+    return {"crops": len(ps), "mean": float(ps.sum()), "sd": float(np.sqrt(np.sum(ps * (1 - ps)))),
+            "low": int(np.searchsorted(cdf, 0.025)), "high": int(np.searchsorted(cdf, 0.975)), "pmf": pmf}
+
+
+def hits_p_value(dist: dict, measured: int) -> float:
+    """Two sided p value of a measured count under hits_distribution: twice the smaller tail, at most 1."""
+    pmf = dist["pmf"]
+    lower, upper = float(pmf[:measured + 1].sum()), float(pmf[measured:].sum())
+    return min(1.0, 2.0 * min(lower, upper))
+
+
+def fig_hits_prediction(plt, dist: dict, dest, measured: int | None = None, color: str = "#1baf7a") -> None:
+    """The predicted distribution of right single picks, its 95% range, and the measured count if there is one."""
+    from matplotlib.ticker import MaxNLocator
+    pmf, n = dist["pmf"], dist["crops"]
+    lo_plot = max(0, int(dist["mean"] - 4 * dist["sd"]))
+    hi_plot = min(n, int(np.ceil(dist["mean"] + 4 * dist["sd"])))
+    if measured is not None:
+        lo_plot, hi_plot = max(0, min(lo_plot, measured - 1)), min(n, max(hi_plot, measured + 1))
+    k = np.arange(lo_plot, hi_plot + 1)
+    inside = (k >= dist["low"]) & (k <= dist["high"])
+    fig, ax = plt.subplots(figsize=(6.4, 3.0))
+    ax.bar(k[inside], pmf[k[inside]], width=0.7, color=color, zorder=2, label="inside the 95% range")
+    ax.bar(k[~inside], pmf[k[~inside]], width=0.7, color=color, alpha=0.35, zorder=2, label="outside it")
+    ax.axvline(dist["mean"], color="#52514e", linewidth=1, zorder=3, label=f"expected {dist['mean']:.1f}")
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    if measured is not None:
+        ax.plot([measured], [pmf[measured]], marker="o", markersize=9, color="#0b0b0b",
+                markeredgecolor="#fcfcfb", markeredgewidth=2, zorder=4)
+        ax.annotate(f"measured {measured}", (measured, pmf[measured]), xytext=(0, 10),
+                    textcoords="offset points", ha="center", fontsize=8, color="#0b0b0b")
+    ax.set_xlabel(f"right single picks out of {n}")
+    ax.set_ylabel("probability")
+    ax.legend(loc="upper left", fontsize=8)
+    ax.set_title(f"Predicted before hovering, 95% range {dist['low']} to {dist['high']}", loc="left")
+    ax.grid(axis="x", visible=False)
+    fig.tight_layout()
+    fig.savefig(dest, dpi=200)
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------- derivation 4
+
+def zero_error_bounds(n: int, conf: float = 0.95) -> dict:
+    """Derivation 4. Lower bounds on accuracy after n right out of n, in closed form.
+
+    exact one sided      (1 - conf) ** (1 / n), from P(no errors) = (1 - e) ** n
+    flat prior Bayes     (1 - conf) ** (1 / (n + 1)), the Beta(n + 1, 1) posterior
+    rule of three        1 - 3 / n, since ln 20 is about 3
+    Wilson two sided     n / (n + z ** 2) with z for a two sided interval (1.96 at 95%)
+    Wilson one sided     the same with the one sided z (1.645 at 95%)
+    exact two sided      (alpha / 2) ** (1 / n), what Wilson two sided approximates
+    """
+    from scipy.stats import norm
+    alpha = 1.0 - conf
+    z_two, z_one = float(norm.ppf(1 - alpha / 2)), float(norm.ppf(1 - alpha))
+    return {"n": n, "exact one sided": alpha ** (1 / n), "flat prior Bayes": alpha ** (1 / (n + 1)),
+            "rule of three": 1 - 3 / n, "Wilson two sided": n / (n + z_two ** 2),
+            "Wilson one sided": n / (n + z_one ** 2), "exact two sided": (alpha / 2) ** (1 / n)}
+
+
+def accuracy_bounds(x: int, n: int, conf: float = 0.95) -> dict:
+    """Derivation 4 for any x right out of n. With x = n every entry equals zero_error_bounds.
+
+    exact one sided      Clopper-Pearson, the conf quantile of Beta(x, n - x + 1) from below
+    flat prior Bayes     the 1 - conf quantile of the posterior Beta(x + 1, n - x + 1)
+    rule of three        only defined with no errors
+    Wilson two sided     lower end of the 95% Wilson interval, z = 1.96
+    Wilson one sided     the same with z = 1.645
+    exact two sided      Clopper-Pearson with alpha / 2 in the lower tail
+    """
+    from scipy.stats import beta, norm
+    alpha = 1.0 - conf
+    exact = (lambda a: float(beta.ppf(a, x, n - x + 1))) if x > 0 else (lambda a: 0.0)
+    return {"n": n, "right": x, "exact one sided": exact(alpha),
+            "flat prior Bayes": float(beta.ppf(alpha, x + 1, n - x + 1)),
+            "rule of three": 1 - 3 / n if x == n else float("nan"),
+            "Wilson two sided": evaluate.wilson(x, n, float(norm.ppf(1 - alpha / 2)))[0],
+            "Wilson one sided": evaluate.wilson(x, n, float(norm.ppf(1 - alpha)))[0],
+            "exact two sided": exact(alpha / 2)}
