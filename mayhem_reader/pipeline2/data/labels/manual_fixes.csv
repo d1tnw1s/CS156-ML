@@ -1,0 +1,2 @@
+game_id,team,row,field,value,note
+g13,1,4,kda,7 / 14 / 21,Tesseract read "/ 14" as 114; checked by eye

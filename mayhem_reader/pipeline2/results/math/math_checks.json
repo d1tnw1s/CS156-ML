@@ -1,0 +1,190 @@
+{
+ "ctc_toy": {
+  "probs": [
+   [
+    0.2,
+    0.7,
+    0.1
+   ],
+   [
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    0.1,
+    0.1,
+    0.8
+   ]
+  ],
+  "paths": [
+   [
+    "-12",
+    0.048
+   ],
+   [
+    "1-2",
+    0.28
+   ],
+   [
+    "112",
+    0.168
+   ],
+   [
+    "12-",
+    0.014
+   ],
+   [
+    "122",
+    0.112
+   ]
+  ],
+  "p_brute_force": 0.622,
+  "p_forward": 0.622,
+  "loss": 0.474815,
+  "alpha": [
+   [
+    0.2,
+    0.7,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.1,
+    0.27,
+    0.35,
+    0.14,
+    0.0
+   ],
+   [
+    0.01,
+    0.037,
+    0.062,
+    0.608,
+    0.014
+   ]
+  ]
+ },
+ "ctc_vs_torch": {
+  "max_loss_diff": 1.4210854715202004e-14,
+  "max_grad_diff": 1.432187701766452e-14
+ },
+ "softmax_ce": {
+  "grad_vs_finite_difference": 3.712679053080592e-10,
+  "logistic_hessian_min_eig": -7.513533851801842e-17,
+  "logistic_hessian_zero_eigs": 4
+ },
+ "homography": [
+  {
+   "photo": "game_07_1",
+   "matches": 849,
+   "inliers_mine": 663,
+   "inliers_opencv": 665,
+   "inlier_ratio": 0.781,
+   "draws_needed_99": 9.9,
+   "max_disagreement_px": 2.48
+  },
+  {
+   "photo": "game_07_4",
+   "matches": 371,
+   "inliers_mine": 265,
+   "inliers_opencv": 265,
+   "inlier_ratio": 0.714,
+   "draws_needed_99": 15.3,
+   "max_disagreement_px": 2.45
+  }
+ ],
+ "ransac_draws_at_ratio": {
+  "0.1": 46049.4,
+  "0.2": 2875.9,
+  "0.3": 566.2,
+  "0.5": 71.4
+ },
+ "power": [
+  {
+   "odds_ratio": 1.5,
+   "n": 20,
+   "formula": 0.146,
+   "sim_1_feature": 0.09,
+   "sim_with_10_noise": 0.0
+  },
+  {
+   "odds_ratio": 1.5,
+   "n": 40,
+   "formula": 0.249,
+   "sim_1_feature": 0.213,
+   "sim_with_10_noise": 0.163
+  },
+  {
+   "odds_ratio": 1.5,
+   "n": 60,
+   "formula": 0.348,
+   "sim_1_feature": 0.28,
+   "sim_with_10_noise": 0.327
+  },
+  {
+   "odds_ratio": 1.5,
+   "n": 100,
+   "formula": 0.527,
+   "sim_1_feature": 0.497,
+   "sim_with_10_noise": 0.553
+  },
+  {
+   "odds_ratio": 1.5,
+   "n": 200,
+   "formula": 0.818,
+   "sim_1_feature": 0.823,
+   "sim_with_10_noise": 0.783
+  },
+  {
+   "odds_ratio": 1.5,
+   "n": 400,
+   "formula": 0.982,
+   "sim_1_feature": 0.977,
+   "sim_with_10_noise": 0.97
+  },
+  {
+   "odds_ratio": 2.0,
+   "n": 20,
+   "formula": 0.341,
+   "sim_1_feature": 0.2,
+   "sim_with_10_noise": 0.0
+  },
+  {
+   "odds_ratio": 2.0,
+   "n": 40,
+   "formula": 0.592,
+   "sim_1_feature": 0.51,
+   "sim_with_10_noise": 0.403
+  },
+  {
+   "odds_ratio": 2.0,
+   "n": 60,
+   "formula": 0.766,
+   "sim_1_feature": 0.647,
+   "sim_with_10_noise": 0.65
+  },
+  {
+   "odds_ratio": 2.0,
+   "n": 100,
+   "formula": 0.934,
+   "sim_1_feature": 0.907,
+   "sim_with_10_noise": 0.89
+  },
+  {
+   "odds_ratio": 2.0,
+   "n": 200,
+   "formula": 0.998,
+   "sim_1_feature": 1.0,
+   "sim_with_10_noise": 0.997
+  },
+  {
+   "odds_ratio": 2.0,
+   "n": 400,
+   "formula": 1.0,
+   "sim_1_feature": 1.0,
+   "sim_with_10_noise": 1.0
+  }
+ ]
+}

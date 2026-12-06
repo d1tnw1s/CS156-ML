@@ -1,0 +1,7 @@
+model,split,n,wrong,wrong_caught_by_format,right_but_flagged,exact_after_flagging,kept
+crnn clean,clean,160,0,0,0,1.0,1.0
+crnn clean,photo,800,61,31,0,0.9609882964889467,0.96125
+crnn photo,clean,160,0,0,0,1.0,1.0
+crnn photo,photo,800,6,6,0,1.0,0.9925
+tesseract,clean,160,1,0,0,0.99375,1.0
+tesseract,photo,800,299,137,0,0.755656108597285,0.82875

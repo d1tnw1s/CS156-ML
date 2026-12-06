@@ -1,0 +1,42 @@
+glyphs harvested: w0:60, w1:269, w2:152, w3:95, w4:74, w5:83, w6:80, w7:87, w8:90, w9:85, w/:216, w,:108, g0:3, g1:27, g2:16, g3:15, g4:9, g5:9, g6:11, g7:11, g8:8, g9:9, g/:24, g,:12; backgrounds 240; gaps slash 20.0 other 4.0 px
+training images: synthetic 12000, clean 3840, real photo 4800
+crnn clean: 15840 training images
+  crnn clean epoch 1/12 ctc loss 3.863 (72s)
+  crnn clean epoch 2/12 ctc loss 0.254 (66s)
+  crnn clean epoch 3/12 ctc loss 0.003 (61s)
+  crnn clean epoch 4/12 ctc loss 0.001 (61s)
+  crnn clean epoch 5/12 ctc loss 0.001 (61s)
+  crnn clean epoch 6/12 ctc loss 0.001 (60s)
+  crnn clean epoch 7/12 ctc loss 0.001 (61s)
+  crnn clean epoch 8/12 ctc loss 0.000 (61s)
+  crnn clean epoch 9/12 ctc loss 0.000 (61s)
+  crnn clean epoch 10/12 ctc loss 0.000 (61s)
+  crnn clean epoch 11/12 ctc loss 0.000 (60s)
+  crnn clean epoch 12/12 ctc loss 0.000 (61s)
+crnn photo: 20640 training images
+  crnn photo epoch 1/12 ctc loss 3.461 (79s)
+  crnn photo epoch 2/12 ctc loss 0.086 (93s)
+  crnn photo epoch 3/12 ctc loss 0.008 (81s)
+  crnn photo epoch 4/12 ctc loss 0.006 (83s)
+  crnn photo epoch 5/12 ctc loss 0.003 (81s)
+  crnn photo epoch 6/12 ctc loss 0.003 (82s)
+  crnn photo epoch 7/12 ctc loss 0.001 (81s)
+  crnn photo epoch 8/12 ctc loss 0.001 (81s)
+  crnn photo epoch 9/12 ctc loss 0.000 (83s)
+  crnn photo epoch 10/12 ctc loss 0.000 (83s)
+  crnn photo epoch 11/12 ctc loss 0.000 (87s)
+  crnn photo epoch 12/12 ctc loss 0.000 (87s)
+tesseract done (76s)
+         model  split field    n   exact       cer
+0   crnn clean  clean  gold   80  1.0000  0.000000
+1   crnn clean  clean   kda   80  1.0000  0.000000
+2   crnn clean  photo  gold  400  0.9150  0.028083
+3   crnn clean  photo   kda  400  0.9325  0.016726
+4   crnn photo  clean  gold   80  1.0000  0.000000
+5   crnn photo  clean   kda   80  1.0000  0.000000
+6   crnn photo  photo  gold  400  0.9975  0.000417
+7   crnn photo  photo   kda  400  0.9875  0.001756
+8    tesseract  clean  gold   80  1.0000  0.000000
+9    tesseract  clean   kda   80  0.9875  0.001786
+10   tesseract  photo  gold  400  0.7975  0.118333
+11   tesseract  photo   kda  400  0.4550  0.177467
