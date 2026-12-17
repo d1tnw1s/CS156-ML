@@ -1,0 +1,15 @@
+{
+  "ddragon_version": "16.23.1",
+  "cdragon_versions": [
+    "latest"
+  ],
+  "downloaded_at": "2026-11-28T21:07:38+00:00",
+  "icons_ok": {
+    "champion (ddragon)": 173,
+    "item (ddragon)": 863,
+    "spell (ddragon)": 34,
+    "augment (cdragon)": 600,
+    "item (cdragon)": 863
+  },
+  "failures": 0
+}

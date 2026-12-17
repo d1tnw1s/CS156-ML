@@ -1,0 +1,13 @@
+model,split,field,n,exact,cer
+crnn clean,clean,gold,80,1.0,0.0
+crnn clean,clean,kda,80,1.0,0.0
+crnn clean,photo,gold,400,0.915,0.02808333333333333
+crnn clean,photo,kda,400,0.9325,0.016726190476190474
+crnn photo,clean,gold,80,1.0,0.0
+crnn photo,clean,kda,80,1.0,0.0
+crnn photo,photo,gold,400,0.9975,0.00041666666666666664
+crnn photo,photo,kda,400,0.9875,0.0017559523809523808
+tesseract,clean,gold,80,1.0,0.0
+tesseract,clean,kda,80,0.9875,0.0017857142857142857
+tesseract,photo,gold,400,0.7975,0.11833333333333335
+tesseract,photo,kda,400,0.455,0.1774672619047619

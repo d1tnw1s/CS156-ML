@@ -1,0 +1,17 @@
+# private: screenshots and photos show other players' names
+data/screenshots/
+raw/
+data/aligned/*.png
+debug/
+results/p1_photos/p1_photo_run/review.html
+# large or regenerated
+models/resnet18-v1-7.onnx
+results/icons/*.pt
+results/icons/*.npz
+!results/icons/frozen_logreg.npz
+results/analysis/*.npy
+report/*.aux
+report/*.log
+report/*.out
+archive/
+data/refs_drawn/

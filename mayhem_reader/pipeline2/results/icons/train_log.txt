@@ -1,0 +1,17 @@
+1373 classes, 23341 training images drawn from Riot's art (8s)
+clean 2800 crops, val 2800 crops, test 11200 crops
+pixels  val photo acc 0.872
+frozen  val photo acc 0.677  (116s)
+last block: training 9,098,077 of 11,880,861 parameters
+  last block epoch 1/5  train loss 4.024  val photo acc 0.687  (94s)
+  last block epoch 2/5  train loss 1.236  val photo acc 0.821  (102s)
+  last block epoch 3/5  train loss 0.799  val photo acc 0.834  (97s)
+  last block epoch 4/5  train loss 0.670  val photo acc 0.864  (97s)
+  last block epoch 5/5  train loss 0.641  val photo acc 0.864  (94s)
+full: training 11,880,861 of 11,880,861 parameters
+  full epoch 1/5  train loss 4.331  val photo acc 0.738  (140s)
+  full epoch 2/5  train loss 0.968  val photo acc 0.841  (143s)
+  full epoch 3/5  train loss 0.704  val photo acc 0.849  (146s)
+  full epoch 4/5  train loss 0.629  val photo acc 0.865  (147s)
+  full epoch 5/5  train loss 0.611  val photo acc 0.868  (156s)
+done

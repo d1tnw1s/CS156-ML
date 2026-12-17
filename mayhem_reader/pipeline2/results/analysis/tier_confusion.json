@@ -1,0 +1,178 @@
+{
+ "pipeline1": {
+  "silver": {
+   "silver": 612,
+   "gold": 140,
+   "prismatic": 190
+  },
+  "gold": {
+   "silver": 4,
+   "gold": 1774,
+   "prismatic": 15
+  },
+  "prismatic": {
+   "silver": 0,
+   "gold": 0,
+   "prismatic": 494
+  },
+  "empty": {
+   "silver": 4,
+   "gold": 6,
+   "prismatic": 1
+  }
+ },
+ "pixels": {
+  "silver": {
+   "silver": 588,
+   "gold": 258,
+   "prismatic": 3
+  },
+  "gold": {
+   "silver": 9,
+   "gold": 1618,
+   "prismatic": 0
+  },
+  "prismatic": {
+   "silver": 23,
+   "gold": 44,
+   "prismatic": 697
+  },
+  "empty": {
+   "silver": 0,
+   "gold": 0,
+   "prismatic": 0
+  }
+ },
+ "frozen": {
+  "silver": {
+   "silver": 449,
+   "gold": 234,
+   "prismatic": 7
+  },
+  "gold": {
+   "silver": 137,
+   "gold": 1656,
+   "prismatic": 9
+  },
+  "prismatic": {
+   "silver": 33,
+   "gold": 27,
+   "prismatic": 684
+  },
+  "empty": {
+   "silver": 1,
+   "gold": 3,
+   "prismatic": 0
+  }
+ },
+ "last block": {
+  "silver": {
+   "silver": 559,
+   "gold": 23,
+   "prismatic": 4
+  },
+  "gold": {
+   "silver": 55,
+   "gold": 1890,
+   "prismatic": 4
+  },
+  "prismatic": {
+   "silver": 6,
+   "gold": 7,
+   "prismatic": 692
+  },
+  "empty": {
+   "silver": 0,
+   "gold": 0,
+   "prismatic": 0
+  }
+ },
+ "full": {
+  "silver": {
+   "silver": 608,
+   "gold": 25,
+   "prismatic": 3
+  },
+  "gold": {
+   "silver": 10,
+   "gold": 1889,
+   "prismatic": 3
+  },
+  "prismatic": {
+   "silver": 2,
+   "gold": 5,
+   "prismatic": 694
+  },
+  "empty": {
+   "silver": 0,
+   "gold": 1,
+   "prismatic": 0
+  }
+ },
+ "combined": {
+  "silver": {
+   "silver": 603,
+   "gold": 29,
+   "prismatic": 1
+  },
+  "gold": {
+   "silver": 8,
+   "gold": 1871,
+   "prismatic": 1
+  },
+  "prismatic": {
+   "silver": 9,
+   "gold": 19,
+   "prismatic": 698
+  },
+  "empty": {
+   "silver": 0,
+   "gold": 1,
+   "prismatic": 0
+  }
+ },
+ "logistic, 6 colors": {
+  "silver": {
+   "silver": 599,
+   "gold": 12,
+   "prismatic": 2
+  },
+  "gold": {
+   "silver": 16,
+   "gold": 1885,
+   "prismatic": 3
+  },
+  "prismatic": {
+   "silver": 5,
+   "gold": 23,
+   "prismatic": 695
+  },
+  "empty": {
+   "silver": 0,
+   "gold": 0,
+   "prismatic": 0
+  }
+ },
+ "RBF SVC, 6 colors": {
+  "silver": {
+   "silver": 603,
+   "gold": 19,
+   "prismatic": 0
+  },
+  "gold": {
+   "silver": 11,
+   "gold": 1849,
+   "prismatic": 5
+  },
+  "prismatic": {
+   "silver": 6,
+   "gold": 52,
+   "prismatic": 695
+  },
+  "empty": {
+   "silver": 0,
+   "gold": 0,
+   "prismatic": 0
+  }
+ }
+}

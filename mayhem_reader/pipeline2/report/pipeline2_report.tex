@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage[none]{hyphenat}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[labelsep=period,font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[section,above,below]{placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% ---------------------------------------------------------------- look
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{inksoft}{HTML}{52514E}
+\definecolor{panel}{HTML}{F4F3F0}
+\definecolor{reused}{HTML}{8A8883}
+\definecolor{new}{HTML}{257DE0}
+
+\emergencystretch=3em
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.35em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.25em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+
+\newcommand{\fillin}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\REUSED}{\textcolor{reused}{\textsc{reused}}}
+\newcommand{\NEW}{\textcolor{new}{\textsc{new}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\blank}{\varnothing}
+
+\input{numbers}
+
+\begin{document}
+
+% ---------------------------------------------------------------- title
+\begin{center}
+{\LARGE\bfseries Mayhem Reader, Pipeline 2}\\[0.35em]
+{\large Reading the scoreboard off phone photos with transfer learning and CTC}\\[0.7em]
+{\small Sujin \quad\textperiodcentered\quad CS156 Second Pipeline \quad\textperiodcentered\quad Minerva University, Fall 2026}
+\end{center}
+
+\vspace{0.3em}
+{\small\textbf{Code.} Everything in this report reruns from \texttt{notebooks/pipeline2.ipynb} in the \texttt{mayhem\_reader/pipeline2} folder of \url{https://github.com/d1tnw1s/CS156-ML}. Every number below is written into this document by \texttt{src/report\_numbers.py} from the notebook's outputs, so none of them was typed by hand.}
+
+% ================================================================
+\section{Summary}
+
+Pipeline 1 read my post game scoreboard screenshots perfectly. It drew Riot's official icons the way the League client draws them and matched pixels. The feedback was fair. The images were too clean, the model was a hand built matcher rather than a vision model, and I used OCR without explaining how it learns. Pipeline 2 answers all three.
+
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Messy, natural images.} 20 new games, each with a clean screenshot and 5 phone photos of the monitor, with glare, blur, moiré and tilt. A homography lines each photo up with its screenshot, so every one of the \photoIcon{} photo icon crops gets its label from the clean twin, with no hand labeling.
+\item \textbf{A CNN.} ImageNet ResNet18, used three ways (frozen features with logistic regression, last block fine tuned, every layer fine tuned), trained only on Riot's official art drawn the way the client draws it. No screenshot or photo is ever a training image.
+\item \textbf{OCR I understand.} A CRNN trained with the CTC loss reads KDA and gold. I derive CTC's forward recursion and gradient and check both against PyTorch.
+\end{enumerate}
+
+On photos of the 16 test games, Pipeline 1 unchanged gets \accPOne{} of icons. The fine tuned ResNet gets \accFull{}, and a Bayes rule combination of the ResNet with Pipeline 1's own correlation gets \accComb{} (\ciComb{}, from a bootstrap over whole photos). For KDA, Tesseract reads \exTessKda{} of photo crops exactly and the CRNN reads \exCrnnPhotoKda{}. Every one of the CRNN's \crnnWrong{} mistakes breaks the KDA or gold format, so a check that needs no labels catches them all.
+
+% ================================================================
+\section{What is reused and what is new}\label{sec:reuse}
+
+The assignment asks to flag reused parts clearly. Table~\ref{tab:reuse} lists every part. Sections marked \REUSED{} describe code from assignment 1 that runs unchanged. Everything marked \NEW{} is what this assignment should be graded on.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Reused and new parts. Pipeline 1's code lives in \texttt{mayhem\_reader/src}, Pipeline 2's in \texttt{mayhem\_reader/pipeline2/src}.}
+\label{tab:reuse}
+\begin{tabular}{p{6.0cm}lp{5.5cm}}
+\toprule
+part & status & why \\
+\midrule
+Scoreboard cropper, empty slot and frame color rules & \REUSED & same client layout, works on new captures (Section~\ref{sec:data}) \\
+Rendered icon matcher (condition 2) and tier tint rule & \REUSED & labels clean crops, 100\% in assignment 1 \\
+Pipeline 1 run on phone photos & \REUSED{} code, \NEW{} data & the baseline every new model must beat \\
+Phone photos, SIFT matching, homography, label transfer & \NEW & naturalistic images, labeled for free \\
+Number labels checked by team totals & \NEW & Tesseract's clean readings need a check \\
+Full color references drawn from Riot's art & \NEW & extends Pipeline 1's renderer to whole crops \\
+ResNet18 transfer learning at three depths & \NEW & unit 2, convolutions and transfer learning \\
+von Mises Fisher view of correlation, Bayes combination & \NEW & turns Pipeline 1's score into a probability \\
+Tier study with logistic regression and an RBF kernel SVC & \NEW & unit 2, kernels and SVMs, close categories \\
+PCA of the network's features & \NEW & unit 2, PCA, explains what fine tuning changes \\
+CRNN with CTC, synthetic glyph data, Tesseract baseline & \NEW & the OCR loss the feedback asked about \\
+Six derivations, each checked in code & \NEW & Section~\ref{sec:math} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{What changed in response to the feedback.} ``A CNN or other computer vision model'' became Section~\ref{sec:models}. ``More naturalistic images'' became the phone photos. ``What is the loss function used for that OCR'' became the CRNN and Section~\ref{sec:ctc}. ``Comparisons where we're matching two close categories using a pretty simple classifier'' became the tier study (Section~\ref{sec:tiers}). ``Predict something like the winning team from the icons'' is handled honestly in Section~\ref{sec:power}. 20 games are far too few, and the power analysis says how many would be enough.
+
+% ================================================================
+\section{Data}\label{sec:data}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  stage/.style={font=\footnotesize\bfseries, text=inksoft},
+  box/.style={draw=inksoft!55, rounded corners=2pt, fill=panel, align=center, text width=3.5cm, minimum height=0.95cm, inner sep=2.5pt},
+  newbox/.style={box, draw=new, line width=0.9pt},
+  arr/.style={-{Stealth[length=1.8mm]}, draw=inksoft, line width=0.6pt}]
+\node[stage] at (0,0.85) {Data};
+\node[stage] at (4.2,0.85) {Labels};
+\node[stage] at (8.4,0.85) {Models};
+\node[stage] at (12.6,0.85) {Evaluation};
+\node[box] (shot) at (0,0) {20 clean screenshots};
+\node[newbox] (photo) at (0,-1.35) {100 phone photos};
+\node[box] (riot) at (0,-2.7) {Riot's official icons\\patch \ddVersion};
+\node[box] (p1) at (4.2,0) {Pipeline 1 cropper\\and matcher};
+\node[newbox] (align) at (4.2,-1.35) {SIFT + homography\\labels carry over};
+\node[newbox] (draw) at (4.2,-2.7) {Draw each icon\\like the client};
+\node[newbox] (num) at (4.2,-4.05) {Tesseract + team\\total checks};
+\node[box] (base) at (8.4,0) {Pipeline 1 as is\\(baseline)};
+\node[newbox] (res) at (8.4,-1.35) {ResNet18, 3 depths\\trained on drawn art};
+\node[newbox] (comb) at (8.4,-2.7) {Bayes combination\\with pixel correlation};
+\node[newbox] (crnn) at (8.4,-4.05) {CRNN with CTC\\synthetic glyphs};
+\node[newbox] (ev) at (12.6,-1.35) {Test photos, games 5 to 20\\bootstrap over photos};
+\node[newbox] (ev2) at (12.6,-4.05) {Test photos, games 13 to 20\\format check};
+\draw[arr] (shot) -- (p1); \draw[arr] (photo) -- (align); \draw[arr] (riot) -- (draw);
+\draw[arr] (p1) -- (align); \draw[arr] (p1.east) -- (base.west); \draw[arr] (draw) -- (res);
+\draw[arr] (res) -- (comb); \draw[arr] (draw.east) -- (comb.west);
+\draw[arr] (align.east) -- (ev.west -| res.west);
+\draw[arr] (num) -- (crnn); \draw[arr] (base.east) -- (ev); \draw[arr] (comb.east) -- (ev); \draw[arr] (crnn) -- (ev2);
+\draw[arr] (shot.south west) ++(0.2,0) |- (num.west);
+\end{tikzpicture}
+\caption{Pipeline 2. Blue boxes are new. Clean screenshots give labels through Pipeline 1 (gray), phone photos inherit them through a homography, and every model trains on Riot's art drawn the way the client draws it, never on a screenshot or photo.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Games, screenshots and photos (\NEW)}
+
+I played 20 more ARAM Mayhem games. After each one I saved one screenshot of the scoreboard tab and took 5 photos of my monitor showing the same screen with my phone, at different angles, distances and light. Two phone cameras were in use, at 5712 by 4284 and 4032 by 3024 pixels. Many photos show glare from the room, a reflection of me, moiré from the screen's pixel grid or motion blur (Figure~\ref{fig:gap}).
+
+Pipeline 1's cropper (\REUSED) cut every screenshot into 140 icon slots and the KDA and gold of 10 players. These screenshots are 2102 by 1272 pixels, a different capture from the one the layout was measured on, and the cropper's template matching still found the tab bar with a score of 1.00 in all 20.
+
+\subsection{Lining photos up with screenshots (\NEW)}
+
+\texttt{src/align\_photos.py} matches SIFT keypoints \cite{lowe} between each photo and its screenshot, keeps matches that pass Lowe's ratio test at 0.75 and fits a homography with RANSAC \cite{ransac}. A monitor is a flat rectangle, so one $3 \times 3$ matrix $H$ maps any photo of it onto the screenshot (Section~\ref{sec:dlt}). Warped by $H$, the photo lands in the screenshot's frame, Pipeline 1's crop boxes cut the same slots out of it, and every photo crop inherits its clean twin's label.
+
+The median photo has \inliersMedian{} matches that agree with its homography, and the worst has \inliersMin. I also matched every photo against all 20 screenshots. Its own game won in \ownGameWins{} of \nPhotos{} cases, always by at least \marginMin{} times the runner up's inliers, which also confirms that my files were in the right order.
+
+\subsection{Labels}
+
+\textbf{Icons (\REUSED).} Pipeline 1's rendered matcher names every filled clean crop. It scored 1,270 of 1,270 on clean crops in assignment 1, so its answer is the label. I first refreshed Riot's icons to patch \ddVersion{} (\refsDate), since Mayhem now has \refsAugment{} augments and 228 icons changed since October. With the October icons, 85 clean augment crops matched only weakly. With today's icons \pOneUnsure{} do, and I checked those by eye. Augments add a tier, silver, gold or prismatic, from the color of the line art (Pipeline 1's tint rule), because the same picture in another tier is another augment. Empty slots come from Pipeline 1's pixel spread rule.
+
+\textbf{Numbers (\NEW).} Tesseract reads KDA and gold off the clean screenshots. A reading only becomes a label because the scoreboard checks itself. Above each team, the client prints the team's total kills, deaths and assists and its total gold. All \teamKdaOk{} team KDA lines and all \teamGoldOk{} team gold totals equal the sums of my 5 readings. Tesseract got one cell wrong, reading ``7 / 14 / 21'' as ``7 114 21''. The team check caught it, and \texttt{manual\_fixes.csv} records my correction.
+
+\subsection{Splits}
+
+Icons. Photos of games 1 to 4 (2,800 crops) are validation, used only to watch training and to fit two scalars of the combined model. Photos of games 5 to 20 (11,200 crops) are the test set. Every model also gets scored on all clean crops. Numbers. Games 1 to 12 train the CRNN, games 13 to 20 (800 photo crops) test it.
+
+\textbf{Privacy.} Screenshots and photos show nine other players' Riot IDs, so they stay on my computer. The repository holds only icon and number crops, which show no names, and the SIFT matches of two photos as point coordinates.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.62\linewidth]{../figures/domain_gap.png}
+\caption{One slot of each kind. Top, the reference drawn from Riot's art (Section~\ref{sec:refs}). Middle, the clean screenshot. Bottom, a phone photo of the same slot after alignment. Training only ever sees the top row.}
+\label{fig:gap}
+\end{figure}
+
+% ================================================================
+\section{Method}\label{sec:method}
+
+\subsection{Notation}
+
+$x$ is a crop and $\tilde x$ its standardized pixel vector, with mean 0 and length 1, so $\tilde x^\top \tilde r$ is Pearson's correlation $\rho(x, r)$, as in Pipeline 1. Classes are $c = 1, \dots, K$, and $\mu_c$ is the standardized drawn reference of class $c$. $f(x) \in \R^{512}$ is ResNet18's feature vector before its last layer, $z \in \R^K$ the logits, $p = \mathrm{softmax}(z)$ and $e_y$ the one hot vector of the true class $y$.
+
+\subsection{References drawn from Riot's art (\NEW, extends Pipeline 1)}\label{sec:refs}
+
+Pipeline 1 compared crops with icons inside a circle or an inset, and augments in gray. A CNN sees whole crops in color, so its references have to look like whole crops. \texttt{src/render\_refs.py} draws every official icon at Pipeline 1's calibrated size and pastes it into the ring, border or frame the client draws around it. For augments, it multiplies the gray line art by the tier color and paints it on the slot's dark background inside a gray or purple frame. Those rings, borders, frames and colors are medians over the clean crops of games 1 to 4 only, pooled across every icon, so they describe how the client draws a slot and not which icon sits in it. That gives one reference per class, \nClasses{} in all (\clsChampion{} champions, \clsSpell{} spell, \clsItem{} item and \clsAugment{} augment classes, the last being every augment picture in all three tiers), plus one empty slot per type. A drawn augment and its clean crop correlate at \augRefCorr{} (median over every filled augment crop).
+
+\textbf{Why not train on the clean crops?} My first version did. It used the first clean crop of each icon as its reference. That leaks. A test photo could be scored against a clean crop of the very same slot, and only icons that appear in my 20 games were possible answers. Drawing from Riot's art removes both problems. The model has to pick among every icon in the game, and nothing from a test game reaches training.
+
+\subsection{Baseline: Pipeline 1 as is (\REUSED{} code)}
+
+Pipeline 1 runs unchanged on the photo crops. Its pixel spread rule decides which photo slots are empty, its frame rule reads the frame color, its matcher calibrates its drawing size on the photo crops without labels and names the rest, and its tint rule gives the tier.
+
+\subsection{Models (\NEW)}\label{sec:models}
+
+\textbf{Photo like augmentation.} \texttt{src/photo\_augment.py} turns each drawn reference into 16 photo like copies, \trainImages{} training images in all. Each step copies something visible in my photos: a perspective warp and a small shift for imperfect alignment, resolution loss and blur, exposure, contrast, gamma and white balance, a soft bright blob for glare, a sine grating for moiré, sensor noise and JPEG compression (Figure~\ref{fig:aug}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{../figures/augment_demo.png}
+\caption{A drawn champion, item and augment and six photo like copies of each.}
+\label{fig:aug}
+\end{figure}
+
+\textbf{Four models.} All of them choose only among classes of the crop's slot type.
+\begin{enumerate}[leftmargin=1.6em]
+\item \textbf{Pixels.} Pipeline 1's idea in full color, $\hat c = \arg\max_c \tilde x^\top \mu_c$ over the drawn references.
+\item \textbf{Frozen.} ImageNet ResNet18 \cite{resnet} as a fixed feature extractor, then multinomial logistic regression on the 512 standardized features, fit on all \trainImages{} training images. The problem is convex (Section~\ref{sec:convex}).
+\item \textbf{Last block.} Fine tune \texttt{layer4} and a new linear head, \lastParams{} of \allParams{} million parameters, with the earlier layers and their batch norm statistics frozen.
+\item \textbf{Full.} Fine tune every layer.
+\end{enumerate}
+Both fine tuned models train for 5 epochs with AdamW, a one cycle learning rate schedule (peak $2 \times 10^{-3}$ for the last block, $10^{-3}$ for the full network), batch size 128, label smoothing 0.05 and 64 by 64 inputs normalized with ImageNet's statistics. ImageNet weights come from the ONNX model zoo \cite{onnxzoo}. \texttt{src/resnet18\_weights.py} maps them onto torchvision's ResNet18 and checks the output against ONNX Runtime to a relative difference of $7 \times 10^{-7}$.
+
+\subsection{The combined model (\NEW)}\label{sec:combined}
+
+Pixels and the ResNet make different mistakes, so I combine them with Bayes rule instead of a tuned weight. Section~\ref{sec:vmf} turns the pixel correlation into a probability $p_{\text{pix}}(c \mid x) = \mathrm{softmax}_c(\kappa\,\tilde x^\top \mu_c)$. The ResNet gives $p_{\text{net}}(c \mid x) = \mathrm{softmax}_c(z_c / T)$. Both $\kappa$ and $T$ are fit by maximum likelihood on the validation photos, giving $\kappa = \kappaFit$ and $T = \tempFit$. If the two views are independent given the class,
+\begin{equation}
+p(c \mid \text{pixels}, \text{net}) \propto \frac{p_{\text{pix}}(c \mid x)\, p_{\text{net}}(c \mid x)}{p(c)},
+\end{equation}
+and with a uniform prior the score is $\log p_{\text{pix}} + \log p_{\text{net}}$. Nothing is tuned on the test games.
+
+\subsection{Numbers: a CRNN trained with CTC (\NEW)}\label{sec:crnn}
+
+\textbf{Synthetic data in the client's font.} \texttt{src/train\_crnn.py} cuts every character out of the clean training crops. It splits each crop into columns of ink and matches them to the known string, keeping the white glyphs apart from the gold ones of my own row. It then pastes them into 12,000 new random KDA and gold strings with real spacing and real backgrounds, and makes 85\% of them photo like.
+
+\textbf{The model.} Five convolution blocks turn a 32 by 176 crop into a row of 44 feature columns, one per 4 pixels of width. A two layer bidirectional LSTM reads the row, and each column outputs a softmax over 12 characters (digits, slash, comma) plus a blank. The CRNN \cite{crnn} trains on the CTC loss \cite{ctc} of Section~\ref{sec:ctc}, which never needs to know where a character sits. At test time greedy decoding takes the most likely symbol per column, merges repeats and drops blanks. Two versions differ only in data. \emph{CRNN clean} sees synthetic strings and clean crops of games 1 to 12, made photo like. \emph{CRNN photo} also sees the real photo crops of games 1 to 12.
+
+\textbf{Baseline.} Tesseract 5 \cite{tesseract} with the same preprocessing I used to label the clean screenshots. Its LSTM engine is also trained with a CTC loss, but on general fonts.
+
+% ================================================================
+\section{Derivations (\NEW)}\label{sec:math}
+
+Each derivation has a function in \texttt{src/p2math.py} and a check against an independent computation in \texttt{src/math\_checks.py} and the unit tests.
+
+\subsection{CTC, the loss behind the OCR}\label{sec:ctc}
+
+Let $y_t(k)$ be column $t$'s softmax output for symbol $k$, $t = 1, \dots, T$. A path $\pi \in \{0, \dots, 12\}^T$ maps to a string by $\mathcal{B}$, which merges repeated symbols and then drops blanks, so $\mathcal{B}(\blank\,1\,1\,\blank\,2) = 12$. CTC scores a label $l$ by every path that collapses to it,
+\begin{equation}
+p(l \mid x) = \sum_{\pi:\, \mathcal{B}(\pi) = l} \; \prod_{t=1}^T y_t(\pi_t), \qquad \mathcal{L}_{\text{CTC}} = -\ln p(l \mid x).
+\end{equation}
+There are $13^{44}$ paths, so the sum needs dynamic programming. Put blanks around every character, $l' = (\blank, l_1, \blank, l_2, \dots, l_L, \blank)$, of length $2L + 1$. The forward variable $\alpha_t(s)$ is the total probability of the path prefixes of length $t$ that collapse to the first $s$ symbols of $l'$. A path at $l'_s$ at time $t$ came from $l'_s$ (staying), from $l'_{s-1}$ (moving one step) or, if $l'_s$ is a character different from $l'_{s-2}$, from $l'_{s-2}$ (skipping a blank). So
+\begin{equation}
+\alpha_t(s) = \Big(\alpha_{t-1}(s) + \alpha_{t-1}(s-1) + \mathbb{1}[\,l'_s \ne \blank,\ l'_s \ne l'_{s-2}\,]\;\alpha_{t-1}(s-2)\Big)\, y_t(l'_s),
+\end{equation}
+starting from $\alpha_1(1) = y_1(\blank)$ and $\alpha_1(2) = y_1(l_1)$, and $p(l \mid x) = \alpha_T(2L + 1) + \alpha_T(2L)$, because a path may end on the last character or on the blank after it. The skip is forbidden between two equal characters, since without a blank in between they would merge. That's why ``11'' needs at least three columns. The cost is $O(T \cdot L)$ instead of $O(13^T)$.
+
+The backward variable $\beta_t(s)$ runs the same recursion from the end. Every complete path through $l'_s$ at time $t$ is counted by $\alpha_t(s)\beta_t(s)$, with $y_t(l'_s)$ counted twice, so for every $t$, $p(l \mid x) = \sum_s \alpha_t(s)\beta_t(s) / y_t(l'_s)$. With logits $u_t(k)$ and $y_t = \mathrm{softmax}(u_t)$, the chain rule through the softmax gives
+\begin{equation}
+\frac{\partial \mathcal{L}_{\text{CTC}}}{\partial u_t(k)} = y_t(k) - \frac{1}{p(l \mid x)\; y_t(k)} \sum_{s:\, l'_s = k} \alpha_t(s)\,\beta_t(s).
+\label{eq:ctcgrad}
+\end{equation}
+The second term is the posterior probability that the path passes through symbol $k$ at time $t$. So the gradient is ``predicted minus expected target'', the CTC version of $p - e_y$ in Section~\ref{sec:convex}, with the hard target replaced by an average over every alignment.
+
+\textbf{Checks.} Figure~\ref{fig:ctc} works the recursion by hand on 3 columns and the label ``12''. Of the 27 paths, 5 collapse to ``12'', and their probabilities add up to \ctcP, the same number the last column of $\alpha$ gives, so the loss is \ctcLoss. On random logits, my loss and the gradient of Equation~\ref{eq:ctcgrad} agree with \texttt{torch.nn.functional.ctc\_loss} and its autograd to within $\ctcTorch$, including labels with repeated characters.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\linewidth]{../figures/ctc_alpha.png}
+\caption{The forward variables $\alpha_t(s)$ for the label ``12'' on three columns with softmax outputs $(0.2, 0.7, 0.1)$, $(0.5, 0.3, 0.2)$ and $(0.1, 0.1, 0.8)$ over (blank, 1, 2). The two bottom right cells add up to $p(12 \mid x)$.}
+\label{fig:ctc}
+\end{figure}
+
+\subsection{Softmax cross entropy, and why only the frozen model is convex}\label{sec:convex}
+
+For logits $z$ and true class $y$, the cross entropy \cite{murphy} is $\mathcal{L} = -z_y + \log \sum_j e^{z_j}$, so $\partial \mathcal{L} / \partial z_j = p_j - \mathbb{1}[j = y]$, the vector $p - e_y$. With frozen features $f$ and $z = W^\top f + b$, the gradient is $\nabla_W \mathcal{L} = f\,(p - e_y)^\top$, and the Hessian in $\mathrm{vec}(W)$ is
+\begin{equation}
+H = \frac{1}{n} \sum_{i=1}^n \big(\mathrm{diag}(p_i) - p_i p_i^\top\big) \otimes f_i f_i^\top.
+\end{equation}
+$\mathrm{diag}(p) - p p^\top$ is the covariance matrix of a one hot draw from $p$, so it's positive semidefinite, $f f^\top$ is too, and so is their Kronecker product and the sum. The frozen model's loss is convex, and any local minimum is the global one. The check computes $H$ on random data. Its smallest eigenvalue is 0 up to rounding, and its zero eigenvalues come from adding one vector to every class's weights, which shifts every logit equally and leaves the softmax unchanged.
+
+Fine tuning is not convex, and the trained network shows it. Shuffling the 512 hidden channels inside the last residual block (the first convolution's outputs, its batch norm and the second convolution's inputs) gives a network that computes exactly the same function, with the same loss of \lossEnd{} on 512 validation crops. If the loss were convex, every point on the straight line between the two weight settings would score at most \lossEnd. The midpoint scores \lossMid. So fine tuning has many equivalent minima, and gradient descent finds one of them depending on where it starts, which is why I report results for a fixed seed.
+
+\subsection{A probability for Pipeline 1's correlation}\label{sec:vmf}
+
+A standardized crop $\tilde x$ has length 1, so it lives on the unit sphere in $\R^d$. The von Mises Fisher distribution is the sphere's version of a Gaussian, $p(\tilde x \mid c) = C_d(\kappa) \exp(\kappa\, \mu_c^\top \tilde x)$, with mean direction $\mu_c$ and concentration $\kappa$ \cite{banerjee}. Give every class the same $\kappa$ and a uniform prior. Then $C_d(\kappa)$ cancels in Bayes rule,
+\begin{equation}
+p(c \mid \tilde x) = \frac{\exp(\kappa\, \rho_c)}{\sum_{c'} \exp(\kappa\, \rho_{c'})}, \qquad \rho_c = \mu_c^\top \tilde x,
+\end{equation}
+which is Pipeline 1's correlation turned into a softmax, with $\kappa$ as an inverse temperature. The log likelihood of the validation labels, $\ell(\kappa) = \sum_i \big(\kappa \rho_{i, y_i} - \log \sum_c e^{\kappa \rho_{i,c}}\big)$, has
+\begin{equation}
+\ell'(\kappa) = \sum_i \big(\rho_{i, y_i} - \mathbb{E}_{p(c \mid \tilde x_i)}[\rho_{i,c}]\big), \qquad \ell''(\kappa) = -\sum_i \mathrm{Var}_{p(c \mid \tilde x_i)}[\rho_{i,c}] \le 0.
+\end{equation}
+So $\ell$ is concave, and its maximum is where the correlation with the true class equals its expected value under the model. Bisection finds $\kappa = \kappaFit$. The ResNet's temperature is the same problem with $\rho$ replaced by the logits, which is temperature scaling \cite{guo}, and gives $T = \tempFit$. A test with known $\kappa$ recovers it from simulated labels (unit tests).
+
+In the units of a hand tuned weight $w$ on the score $z + w\,\rho / 0.05$, the Bayes combination corresponds to $w = \bayesW$. A grid over $w$ on the validation photos peaks at $w = \gridW$ with \gridVal, so the Bayes weight lands close to the best weight without any search.
+
+\subsection{Homography by the direct linear transform}\label{sec:dlt}
+
+A photo point $(x, y)$ maps to the screenshot point $(u, v)$ by $\lambda (u, v, 1)^\top = H (x, y, 1)^\top$. Dividing out $\lambda$ gives two equations that are linear in the nine entries $h$ of $H$,
+\begin{equation}
+\begin{pmatrix} -x & -y & -1 & 0 & 0 & 0 & ux & uy & u \\ 0 & 0 & 0 & -x & -y & -1 & vx & vy & v \end{pmatrix} h = 0.
+\end{equation}
+Stacking $n \ge 4$ matches gives $A h = 0$. $H$ is only defined up to scale, so I fix $\norm{h} = 1$. Then $\norm{Ah}^2 = h^\top A^\top A h$ is smallest at the eigenvector of $A^\top A$ with the smallest eigenvalue, which is the last right singular vector of $A$. Hartley's normalization \cite{hartley} first moves each point set's centroid to the origin and scales its mean distance to $\sqrt2$, which keeps $A$ well conditioned.
+
+RANSAC fits $H$ to random sets of 4 matches and keeps the one most matches agree with. If a share $w$ of the matches are right, a set of 4 is all right with probability $w^4$, so $N$ draws all fail with probability $(1 - w^4)^N$. Setting that to $1 - 0.99$,
+\begin{equation}
+N = \frac{\log(1 - 0.99)}{\log(1 - w^4)}.
+\end{equation}
+\textbf{Checks.} On two photos of game 7, my DLT with RANSAC keeps \homInlA{} inliers where OpenCV keeps \homInlCvA, and the two homographies place every scoreboard point within \homDis{} pixels of each other in a 2400 pixel wide photo. The inlier ratios are \homRatioA{} and \homRatioB, so \homDrawsA{} and \homDrawsB{} draws would already have been enough. A unit test recovers a known $H$ to $10^{-8}$ and ignores 30\% outliers.
+
+\subsection{Error bars that respect the photos}\label{sec:bootstrap}
+
+The 11,200 test crops come from 80 photos, and glare or blur hits a whole photo at once. With $m$ crops per photo correlated at $\rho$, the variance of the mean accuracy grows by the design effect $1 + (m - 1)\rho$ compared with independent crops. For the full model, the one way ANOVA estimate is $\rho = $\icc{} with $m = 140$, a design effect of \deff. The 11,200 crops carry about as much information as \effN{} independent ones. So every interval here comes from a bootstrap that resamples whole photos \cite{efron} (2,000 resamples, percentile intervals), and paired differences between models resample the same photos for both.
+
+\subsection{Can 20 games predict a win?}\label{sec:power}
+
+The feedback suggested predicting the winning team from the icons. For one standardized predictor in logistic regression, the Fisher information about the coefficient $\beta$ near 0 is $n\,p(1 - p)$, so the Wald test rejects $\beta = 0$ with probability about $\Phi\big(\lvert\beta\rvert \sqrt{n p (1 - p)} - 1.96\big)$. My 20 games give $n = 40$ team rows, and only 20 of them are independent, since one team's win is the other's loss. Simulations (Figure~\ref{fig:power}) give a power of \powTwoForty{} for an odds ratio of 2 per standard deviation, and \powTwoFortyNoise{} once 10 useless features join it, as champion and item dummies would. An odds ratio of 1.5 needs about 200 rows for 80\% power. So win prediction waits for the final pipeline and more games, and I report that instead of a model that would only fit noise.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{../figures/power.png}
+\caption{Power of a logistic regression to detect one real effect on winning, against the number of team rows, from 300 simulated studies per point.}
+\label{fig:power}
+\end{figure}
+
+% ================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Icons}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Top 1 accuracy (\%). Clean is every clean crop. The other columns are phone photos of the 16 test games, with a 95\% interval from the photo bootstrap for the overall score. \textsuperscript{a}On clean crops Pipeline 1's answers are the labels. It scored 1,270 of 1,270 against hand labels in assignment 1.}
+\label{tab:icons}
+\begin{tabular}{lrrrrrl}
+\toprule
+& clean & \multicolumn{5}{c}{phone photos, games 5 to 20} \\
+\cmidrule(lr){3-7}
+model & all & champion & spell & item & augment & all \\
+\midrule
+\tableIconsRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/icon_accuracy.png}
+\caption{Accuracy on phone photos by slot type, with 95\% intervals from resampling whole photos.}
+\label{fig:icons}
+\end{figure}
+
+Table~\ref{tab:icons} and Figure~\ref{fig:icons} give the main result. Pipeline 1 is perfect on clean screenshots and drops to \accPOne{} on photos. Its augments fall to \accPOneAug. Of its \pOneErr{} mistakes, \pOneEmptyAsFilled{} are empty slots that glare made look filled, because glare lifts the pixel spread over the empty threshold. Every model except frozen ImageNet features does better. The paired differences, from the same photo resamples, are clear.
+\begin{itemize}[leftmargin=1.6em]
+\item Full fine tuning over frozen features, \diffFullFrozen{} points (\diffFullFrozenCI). Over Pipeline 1, \diffFullPOne{} (\diffFullPOneCI).
+\item Full fine tuning against pixels on drawn references, \diffFullPix{} (\diffFullPixCI).
+\item The combination over the full ResNet, \diffCombFull{} (\diffCombFullCI), and over pixels, \diffCombPix{} (\diffCombPixCI).
+\end{itemize}
+
+Frozen ImageNet features are the weakest model, at \accFrozen. ImageNet has no thin tinted line art, and on augments the frozen model gets \accFrozenAug. Fine tuning the last block helps a lot and fine tuning everything helps more, so adapting the earlier layers matters too. Pixels against drawn references are a strong competitor, because an aligned photo lands on nearly the same pixels as the reference. The two make different mistakes, and the combination beats both.
+
+\subsection{Close categories: the three tiers}\label{sec:tiers}
+
+The feedback asked for comparisons between close categories with a simple classifier. The closest categories in my data are one augment picture in its silver, gold and prismatic versions, which differ only in color. Figure~\ref{fig:tiers} scores the tier of every filled augment crop in the test photos (\tierN{} crops) for every model, plus two simple classifiers that see only 6 numbers per crop, the mean color of the brightest 12\% of pixels inside the frame and the median frame color. Both train on the drawn references and their photo like copies.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/tier_confusion.png}
+\caption{Tier confusion matrices on the filled augment crops of the test photos. Rows are the true tier, columns the predicted tier (or ``empty'').}
+\label{fig:tiers}
+\end{figure}
+
+Pipeline 1's hand set tint rule gets the tier right on \tierPOne{} of photo crops and pixels on \tierPix. Glare washes the color out, and the rule reads \pOneToSilver{} gold or prismatic crops as silver. Its fixed thresholds can't adapt. The fine tuned ResNet gets \tierFull, and swaps the tier of a correctly read picture in only \tierSwapFull{} crops, against \tierSwapPOne{} for Pipeline 1. The two simple classifiers come close, logistic regression at \tierLog{} and an RBF kernel SVC at \tierSVC. So 6 well chosen numbers carry nearly all of the tier, and the CNN has to discover that color matters on its own. It does, and then it also reads the picture.
+
+\subsection{What fine tuning changes}\label{sec:pca}
+
+Figure~\ref{fig:pca} projects the 512 features of every test crop onto their first two principal components. Frozen ImageNet features separate slot types well (the first two components hold \pcaFrozenVar{} of the variance), because a round portrait, a small square spell and a framed augment look different to any vision model. But inside augments, the tiers overlap. A 1 nearest neighbor classifier in the first 50 components gets the tier right on \pcaFrozenTier{} of augments with frozen features and \pcaFullTier{} after fine tuning. Fine tuning spends the network's capacity on the differences my classes need, color and thin strokes, rather than on what ImageNet needed.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{../figures/pca.png}
+\caption{First two principal components of the 512 dimensional features of the test photo crops, before (left) and after (right) full fine tuning. Top, every filled slot by type. Bottom, augments by tier.}
+\label{fig:pca}
+\end{figure}
+
+\subsection{Where each model breaks}
+
+Figure~\ref{fig:quality} plots each test photo's accuracy against a label free measure of photo quality, the correlation between the aligned photo and its screenshot. All three models degrade on bad photos (Spearman $\rho$ of \rhoPOne{} for Pipeline 1, \rhoFull{} for the full ResNet and \rhoComb{} for the combination). Pipeline 1 falls to \worstPOne{} on its worst photo. The combination's worst photo still gets \worstComb, and its median photo \medianComb.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.58\linewidth]{../figures/quality.png}
+\caption{Accuracy per test photo against photo quality, with least squares lines.}
+\label{fig:quality}
+\end{figure}
+
+\subsection{Calibration and a reject option}
+
+A reader that feeds later pipelines should know when it's unsure. Table~\ref{tab:calib} shows the effect of the two fitted scalars. The raw ResNet has an expected calibration error of \eceRaw{} on the test photos, temperature scaling brings it to \eceScaled, and the combination keeps it at \eceComb{} while cutting the negative log likelihood from \nllScaled{} to \nllComb. With calibrated confidence, flagging every crop below 0.7 for a hand check keeps \keepSeven{} of crops at \keepAccSeven{} accuracy, and a threshold of 0.9 keeps \keepNine{} at \keepAccNine{} (Figure~\ref{fig:reject}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Accuracy (\%), negative log likelihood and expected calibration error (15 bins). $\kappa$ and $T$ are fit on the validation photos.}
+\label{tab:calib}
+\begin{tabular}{lrrrr}
+\toprule
+model & val accuracy & test accuracy & test NLL & test ECE \\
+\midrule
+\tableCalibrationRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.52\linewidth]{../figures/reject.png}
+\caption{Accuracy on the crops a model answers when it flags those below a confidence threshold (labels on the points).}
+\label{fig:reject}
+\end{figure}
+
+The combination's remaining augment mistakes on the test photos are \augErr{} crops. \augErrEmpty{} of them are empty slots it read as an augment, and \augErrPicture{} are a wrong picture. Figure~\ref{fig:mistakes} shows a random sample.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{../figures/mistakes.png}
+\caption{A random sample of the combined model's mistakes on filled test slots. Top, the photo crop. Middle, the drawn reference of the true class. Bottom, the reference of the predicted class.}
+\label{fig:mistakes}
+\end{figure}
+
+\subsection{Numbers}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Exact match (\%, all characters right, with a 95\% photo bootstrap interval) and character error rate (\%) on phone photos of games 13 to 20, 400 KDA and 400 gold crops. On the 160 clean crops of those games all three score 98.8\% or more.}
+\label{tab:numbers}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{KDA} & \multicolumn{2}{c}{gold} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+model & exact match & CER & exact match & CER \\
+\midrule
+\tableNumbersRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.52\linewidth]{../figures/number_accuracy.png}\hfill
+\includegraphics[width=0.46\linewidth]{../figures/ctc_columns.png}
+\caption{Left, exact match on phone photos with 95\% intervals. Right, a photo crop and the CRNN's softmax over symbols in each of its 44 columns. Most columns say blank, and each character lights up in one or two columns, which is the alignment CTC learns without ever being told where characters sit.}
+\label{fig:numbers}
+\end{figure}
+
+Tesseract reads clean crops but breaks on photos, at \exTessKda{} for KDA and \exTessGold{} for gold (Table~\ref{tab:numbers}). Its KDA mistakes are mostly wrong or extra digits, slashes read as digits so that two numbers merge into one (``719/33'' for 7/9/33), and blank output under glare. The CRNN trained on synthetic and clean data already reads \exCrnnCleanKda{} of KDA crops. It fails mainly on one photo with heavy motion blur (\worstPhotoName), where it gets \worstPhotoCrnnClean{} of the numbers. Adding the real photo crops of the training games fixes that. The same photo goes to \worstPhotoCrnnPhotoSame, the worst photo to \worstPhotoCrnnPhoto, and exact match reaches \exCrnnPhotoKda{} for KDA and \exCrnnPhotoGold{} for gold.
+
+\textbf{A check without labels.} A KDA reading must look like number/number/number, and gold like digits with a thousands comma. All \crnnWrong{} of the CRNN's mistakes break that format (``20,/19/21'', ``8//4/24'', ``16,535,''), and no correct reading does. Flagging them keeps \crnnKept{} of the crops, every one of them right.
+
+\subsection{Pipeline 1 against Pipeline 2}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Headline numbers. Icons on test photos of games 5 to 20, numbers on test photos of games 13 to 20.}
+\label{tab:headline}
+\begin{tabular}{lrrr}
+\toprule
+& icons, photos & KDA, photos & gold, photos \\
+\midrule
+Pipeline 1 (rendered matcher, Tesseract) & \accPOne & \exTessKda & \exTessGold \\
+Pipeline 2 (combined model, CRNN photo) & \accComb & \exCrnnPhotoKda & \exCrnnPhotoGold \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ================================================================
+\section{Discussion}\label{sec:discussion}
+
+\textbf{Why the learned models win.} Pipeline 1's matcher compares one view of the crop with one view of the icon, with hand set rules for what's empty and which tier a color means. Those rules were exact on screenshots and brittle on photos. Glare lifts an empty slot's pixel spread over the empty threshold, and it washes gold and prismatic line art out until it reads as silver. The fine tuned ResNet learns those decisions from thousands of photo like copies, and the tier study shows it learned the right thing, color. The pixel correlation is still informative, since alignment puts every photo crop on its reference's pixels, and Bayes rule lets the two models correct each other without a single tuned weight.
+
+\textbf{What I got wrong on the way.} My first version of this pipeline reported 95\% on icons. It took its references from the clean screenshots themselves, so a test photo could be scored against a clean crop of the same slot, and only the 416 icons in my games were possible answers. It also clustered augments by shape and merged silver, gold and prismatic versions of one picture into one class, which I only noticed because clean augments scored 90\% instead of 100\%. The numbers in this report come from references drawn from Riot's art, every icon in the game as a possible answer and the tier as part of the class. The final score lands close to the first one, \accComb{} against 95.3\%, but now it answers the right question.
+
+\textbf{Limits.} The labels come from Pipeline 1, so any mistake it makes on a clean crop also counts against the new models. It was perfect on 1,270 hand checked crops in assignment 1, and today's icons leave only \pOneUnsure{} weak matches, which I checked by eye, but this report has no independent hand labels. The photos are 5 views of each of 20 screens, so photos of one game share their content, and the bootstrap's unit is the photo, not the game. Augment names, as opposed to pictures, still depend on the wiki's October list. The CRNN has never seen the stats tab, and the team total check isn't run on photos yet, because nothing reads the team lines there.
+
+\textbf{Next.} The final pipeline reads the stats tab with the same CRNN, joins it with the icons into one table and asks its question, with enough games for the power analysis of Section~\ref{sec:power}.
+
+% ================================================================
+\section*{How I used AI}
+
+\fillin{Write this in your own words. For example, which parts Claude helped with (code, the derivations and their checks, drafting this report), and what you checked or changed yourself.}
+
+% ================================================================
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.2em}
+\small
+\bibitem{banerjee} A. Banerjee, I. S. Dhillon, J. Ghosh and S. Sra. Clustering on the unit hypersphere using von Mises Fisher distributions. \emph{Journal of Machine Learning Research}, 6, 2005.
+\bibitem{cdragon} CommunityDragon. Raw game data mirror, \texttt{latest} (patch 16.23). Accessed 28 November 2026. \url{https://raw.communitydragon.org/latest/}
+\bibitem{ddragon} Riot Games. Data Dragon, version 16.23.1. Accessed 28 November 2026. \url{https://developer.riotgames.com/docs/lol}
+\bibitem{efron} B. Efron and R. J. Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman and Hall, 1993.
+\bibitem{ransac} M. A. Fischler and R. C. Bolles. Random sample consensus. \emph{Communications of the ACM}, 24(6), 1981.
+\bibitem{ctc} A. Graves, S. Fern\'andez, F. Gomez and J. Schmidhuber. Connectionist temporal classification. \emph{Proceedings of ICML}, 2006.
+\bibitem{guo} C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On calibration of modern neural networks. \emph{Proceedings of ICML}, 2017.
+\bibitem{hartley} R. Hartley and A. Zisserman. \emph{Multiple View Geometry in Computer Vision}, 2nd edition. Cambridge University Press, 2004.
+\bibitem{resnet} K. He, X. Zhang, S. Ren and J. Sun. Deep residual learning for image recognition. \emph{Proceedings of CVPR}, 2016.
+\bibitem{lowe} D. G. Lowe. Distinctive image features from scale invariant keypoints. \emph{International Journal of Computer Vision}, 60(2), 2004.
+\bibitem{murphy} K. P. Murphy. \emph{Probabilistic Machine Learning. An Introduction}. MIT Press, 2022.
+\bibitem{onnxzoo} ONNX Model Zoo. ResNet18 v1, opset 7. \url{https://github.com/onnx/models}
+\bibitem{crnn} B. Shi, X. Bai and C. Yao. An end to end trainable neural network for image based sequence recognition and its application to scene text recognition. \emph{IEEE TPAMI}, 39(11), 2017.
+\bibitem{tesseract} Tesseract OCR, version 5.3.4. \url{https://github.com/tesseract-ocr/tesseract}
+\end{thebibliography}
+
+\end{document}

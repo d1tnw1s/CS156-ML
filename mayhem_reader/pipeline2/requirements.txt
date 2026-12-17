@@ -1,0 +1,10 @@
+# Pipeline 2 = Pipeline 1's pinned packages + these. Tested on Python 3.13.
+-r ../requirements.txt
+torch==2.15.0
+torchvision==0.29.2
+onnx==1.23.2
+onnxruntime==1.29.0
+statsmodels==0.15.0
+nbformat==5.11.1
+# Tesseract itself is a separate program (brew install tesseract). Without it the notebook
+# loads Tesseract's saved readings from data/labels/tesseract_readings.csv.

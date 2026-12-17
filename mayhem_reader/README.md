@@ -6,6 +6,10 @@ Reads ARAM Mayhem post game screenshots and turns them into data. Riot's public 
 
 Pipeline 1 asks one question. Can a model that has only seen Riot's official icon art read the icons on my client's scoreboard? Every class (champion, summoner spell, augment, item) gets one reference image, and every crop from my screenshots is test data.
 
+## Pipeline 2
+
+`pipeline2/` reads the same scoreboard off phone photos of the monitor, with ResNet18 transfer learning for the icons and a CRNN trained with CTC loss for KDA and gold. It reuses `src/crop_scoreboard.py` and `src/match.py` unchanged. See `pipeline2/README.md` and `pipeline2/report/pipeline2_report.pdf`.
+
 ## Run it
 
 The repo carries everything the notebook needs, so it runs without the private screenshots and without internet.
