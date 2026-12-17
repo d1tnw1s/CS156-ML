@@ -1,0 +1,7 @@
+# Riot key and raw games with other players' IDs never go to GitHub
+.env
+data/aram_raw/
+__pycache__/
+# Mayhem screenshots show other players' names
+data/mayhem_raw/
+data/mayhem_check/

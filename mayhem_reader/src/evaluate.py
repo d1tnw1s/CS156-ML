@@ -228,7 +228,7 @@ def setup_matplotlib():
 def fig_calibration(plt, calibration: list[dict], dest: Path) -> None:
     """Mean best correlation against drawing size, one panel per icon type, chosen size marked."""
     slots = [s for s in SLOT_TYPES if any(r["slot_type"] == s for r in calibration)]
-    fig, axes = plt.subplots(1, len(slots), figsize=(3.1 * len(slots), 3.0), sharey=True)
+    fig, axes = plt.subplots(1, len(slots), figsize=(2.15 * len(slots), 2.7), sharey=True)
     axes = np.atleast_1d(axes)
     for ax, slot in zip(axes, slots):
         rows = [r for r in calibration if r["slot_type"] == slot]
@@ -238,10 +238,11 @@ def fig_calibration(plt, calibration: list[dict], dest: Path) -> None:
         chosen = [r for r in rows if str(r["chosen"]) == "1"][0]
         ax.plot([int(chosen["scale"])], [float(chosen["mean_best_corr"])], marker="o", markersize=9,
                 color=COLORS["rendered"], markeredgecolor=SURFACE, markeredgewidth=2)
-        ax.annotate(f"{chosen['scale']} px", (int(chosen["scale"]), float(chosen["mean_best_corr"])),
-                    textcoords="offset points", xytext=(0, -16), ha="center", color=INK, fontsize=9)
+        ax.text(0.97, 0.05, f"chosen {chosen['scale']} px", transform=ax.transAxes, ha="right", va="bottom",
+                color=INK, fontsize=9)
         ax.set_title(slot)
         ax.set_xlabel("drawing size (px)")
+        ax.xaxis.set_major_locator(plt.matplotlib.ticker.MaxNLocator(integer=True, nbins=5))
     axes[0].set_ylabel("mean best correlation")
     fig.suptitle("The client's drawing size, found without labels", x=0.01, ha="left", fontweight="bold")
     fig.tight_layout()
@@ -263,7 +264,8 @@ def fig_accuracy(plt, table: list[dict], dest: Path) -> None:
             ax.bar(x, r["accuracy"], width, color=COLORS[cond], label=cond if j == 0 else None, zorder=2)
             ax.errorbar(x, r["accuracy"], yerr=[[r["accuracy"] - r["ci_low"]], [r["ci_high"] - r["accuracy"]]],
                         color=INK2, capsize=3, linewidth=1, zorder=3)
-            ax.annotate(f"{r['accuracy']:.0%}", (x, r["ci_high"]), textcoords="offset points",
+            label = "100%" if r["accuracy"] >= 0.9995 else f"{r['accuracy']:.1%}"
+            ax.annotate(label, (x, r["ci_high"]), textcoords="offset points",
                         xytext=(0, 3), ha="center", fontsize=8, color=INK)
     ax.set_xticks(range(len(slots)))
     ax.set_xticklabels([f"{s}\n(n={next(t['n'] for t in table if t['slot_type'] == s)})" for s in slots])
@@ -278,34 +280,35 @@ def fig_accuracy(plt, table: list[dict], dest: Path) -> None:
     plt.close(fig)
 
 
-def fig_hand_check(plt, recs, dest: Path) -> None:
-    """Accuracy of the whole table after hand checking the least confident crops first, against random order."""
+def fig_hand_check(plt, recs, dest: Path, conditions=("naive",)) -> None:
+    """Accuracy of the whole table after hand checking the least confident crops first, against random order.
+
+    Shows naive only by default. Rendered makes no mistakes on these games, so its curve would be a
+    flat line at 100%.
+    """
     fig, ax = plt.subplots(figsize=(6.4, 3.6))
-    for cond in CONDITIONS:
+    for cond in conditions:
         r = recs.get(cond, [])
         if not r:
             continue
         correct = np.array([e["correct"] for e in r])
         share, acc = budget_curve(correct, np.array([e["ratio"] for e in r]))
         ax.plot(share, acc, color=COLORS[cond], linewidth=2, label=f"{cond}, least confident first")
-        errors = (~correct).sum()
-        ax.plot([0, 1], [1 - errors / len(r), 1], color=COLORS[cond], linewidth=1.2, linestyle=(0, (3, 3)),
+        ax.plot([0, 1], [acc[0], 1], color=COLORS[cond], linewidth=1.2, linestyle=(0, (3, 3)),
                 label=f"{cond}, random order")
         b = budget_at(share, acc, 0.99)
-        if b < 1:
+        if 0 < b < 1:
             ax.plot([b], [0.99], marker="o", markersize=8, color=COLORS[cond], markeredgecolor=SURFACE,
                     markeredgewidth=2, zorder=4)
-            ax.annotate(f"{b:.0%} checked", (b, 0.99), textcoords="offset points", xytext=(6, -14),
+            ax.annotate(f"{b:.0%} checked", (b, 0.99), textcoords="offset points", xytext=(8, -14),
                         fontsize=8, color=INK)
-    ax.axhline(0.99, color=INK2, linewidth=0.8)
-    ax.text(0.5, 0.99, "99% target", ha="center", va="top", fontsize=8, color=INK2,
-            transform=ax.get_yaxis_transform(), bbox={"facecolor": SURFACE, "edgecolor": "none", "pad": 1})
+    ax.axhline(0.99, color=INK2, linewidth=0.8, label="99% target", zorder=1)
     ax.set_xlabel("share of crops checked by hand")
     ax.set_ylabel("accuracy of the whole table")
     ax.xaxis.set_major_formatter(plt.matplotlib.ticker.PercentFormatter(1.0))
     ax.yaxis.set_major_formatter(plt.matplotlib.ticker.PercentFormatter(1.0))
     ax.legend(loc="lower right", fontsize=8)
-    ax.set_title("Hand check budget: fix the least confident crops first", loc="left")
+    ax.set_title("Hand check budget for naive, least confident crops first", loc="left")
     fig.tight_layout()
     fig.savefig(dest, dpi=200)
     plt.close(fig)
@@ -323,7 +326,7 @@ def fig_augment_pictures(plt, classes: list[dict], preds: list[dict], dest: Path
     shared = Counter(int(c["n_names"]) for c in aug)
     summary = {"pictures": len(aug), "icons": sum(len(c["ref_ids"].split("|")) for c in aug),
                "single": shared.get(1, 0), "max_shared": max(shared)}
-    fig, axes = plt.subplots(1, 2 if ctx else 1, figsize=(9.6 if ctx else 5, 3.4))
+    fig, axes = plt.subplots(1, 2 if ctx else 1, figsize=(8.4 if ctx else 4.6, 3.2))
     axes = np.atleast_1d(axes)
     ks = sorted(shared)
     axes[0].bar(ks, [shared[k] for k in ks], width=0.8, color=COLORS["rendered"], zorder=2)
@@ -333,18 +336,21 @@ def fig_augment_pictures(plt, classes: list[dict], preds: list[dict], dest: Path
     if ctx:
         steps = np.array([[int(s) for s in p["names_left_steps"].split("|")] for p in ctx])
         means = steps.mean(axis=0)
-        labels = ["picture only", "+ Mayhem pool", "+ rarity from tint"]
+        labels = ["picture\nonly", "plus\nMayhem list", "plus\nsymbol color"]
         bars = axes[1].bar(range(3), means, width=0.6, color=COLORS["context"], zorder=2)
         for b, m in zip(bars, means):
             axes[1].annotate(f"{m:.1f}", (b.get_x() + b.get_width() / 2, m), textcoords="offset points",
                              xytext=(0, 3), ha="center", fontsize=9, color=INK)
         axes[1].set_xticks(range(3))
         axes[1].set_xticklabels(labels)
-        axes[1].set_ylabel("augment names still possible")
-        one = float((steps[:, -1] == 1).mean())
-        none = float((steps[:, -1] == 0).mean())
-        axes[1].set_title(f"Per crop, mean. One name left: {one:.0%}" + (f", none: {none:.1%}" if none else ""),
-                          loc="left")
+        axes[1].set_ylabel("names still possible")
+        axes[1].set_ylim(0, means.max() * 1.25)
+        n_one, n_none = int((steps[:, -1] == 1).sum()), int((steps[:, -1] == 0).sum())
+        one, none = n_one / len(ctx), n_none / len(ctx)
+        axes[1].set_title(f"Names still possible, mean of {len(ctx)} crops", loc="left")
+        axes[1].text(0.98, 0.96, f"one name left for {n_one} crops\nno name left for {n_none} "
+                     f"{'crop' if n_none == 1 else 'crops'}", transform=axes[1].transAxes, ha="right", va="top",
+                     fontsize=8, color=INK2)
         summary.update(steps_mean=[round(float(m), 2) for m in means], narrowed_to_one=round(one, 4),
                        no_name=round(none, 4), crops=len(ctx))
     fig.tight_layout()
@@ -374,8 +380,8 @@ def fig_mistakes(plt, recs, classes: list[dict], crops_dir: Path, refs_dir: Path
     axes = np.atleast_2d(axes)
     for row, e in zip(axes, wrong):
         imgs = [(crops_dir / e["crop_file"], "your crop"),
-                (refs_dir / first_ref.get(e["pred"], ""), "guess: " + name.get(e["pred"], e["pred"])),
-                (refs_dir / first_ref.get(e["label"], ""), "label: " + name.get(e["label"], e["label"]))]
+                (refs_dir / first_ref.get(e["pred"], ""), "guess " + name.get(e["pred"], e["pred"])),
+                (refs_dir / first_ref.get(e["label"], ""), "label " + name.get(e["label"], e["label"]))]
         for ax, (path, caption) in zip(row, imgs):
             ax.axis("off")
             if path.is_file():

@@ -278,15 +278,15 @@ class Renderer:
             img = img[k:img.shape[0] - k, k:img.shape[1] - k]
         return img.astype(np.float32).ravel()
 
-    def crop_view(self, crop: np.ndarray) -> np.ndarray:
-        """A crop's compared pixels before standardizing (augments drop the frame and go gray)."""
+    def crop_image(self, crop: np.ndarray) -> np.ndarray:
+        """A crop as condition 2 sees it, as an image. Augments drop the frame and go gray."""
         if self.slot == "augment":
             f = self.cfg["frame"]
             crop = to_gray(crop[f:crop.shape[0] - f, f:crop.shape[1] - f])
-        return self._pixels(crop)
+        return crop
 
-    def ref_view(self, rgba: np.ndarray, scale: int) -> np.ndarray:
-        """A reference icon drawn the way the client draws it, at scale px, before standardizing."""
+    def ref_image(self, rgba: np.ndarray, scale: int) -> np.ndarray:
+        """A reference icon drawn the way the client draws it, at scale px, as an image of the view size."""
         h, w = self.cfg["view"]
         rgb = composite(rgba, self.bg)
         drawn = resize(rgb, (scale, scale))
@@ -294,7 +294,15 @@ class Renderer:
             drawn, pad = to_gray(drawn), float(to_gray(np.asarray(self.bg, np.float32)[None, None])[0, 0])
         else:
             pad = 0.0
-        return self._pixels(center_fit(drawn, h, w, pad))
+        return center_fit(drawn, h, w, pad)
+
+    def crop_view(self, crop: np.ndarray) -> np.ndarray:
+        """A crop's compared pixels before standardizing."""
+        return self._pixels(self.crop_image(crop))
+
+    def ref_view(self, rgba: np.ndarray, scale: int) -> np.ndarray:
+        """A drawn reference icon's compared pixels before standardizing."""
+        return self._pixels(self.ref_image(rgba, scale))
 
     def crop_vector(self, crop: np.ndarray) -> np.ndarray:
         """A crop as a standardized vector."""
@@ -573,8 +581,12 @@ def augment_rows(row: dict, members: list[int], sims: np.ndarray, refs: list[dic
 
 
 def fit_slot(slot: str, crop_rows: list[dict], crops_dir: Path, refs: list[dict], refs_dir: Path,
-             calibration: list[dict], pool: list[dict] | None = None) -> SlotResult:
-    """Run every condition for one slot type and keep the intermediate arrays."""
+             calibration: list[dict], pool: list[dict] | None = None, merge_outlines: bool = True) -> SlotResult:
+    """Run every condition for one slot type and keep the intermediate arrays.
+
+    merge_outlines=False skips merging augment icons that share an outline in another tint,
+    which shows what condition 3 does without that step.
+    """
     images = [load_rgba(refs_dir / r["file"]) for r in refs]
     crops = [load_rgb(crops_dir / r["crop_file"]) for r in crop_rows]
     merge_names = slot != "augment"
@@ -584,8 +596,11 @@ def fit_slot(slot: str, crop_rows: list[dict], crops_dir: Path, refs: list[dict]
 
     fit = calibrate(slot, crops, images, calibration)
     # classes: augments that look identical at this scale, or share an outline, become one picture
-    pairs = (lookalike_pairs(fit.ref_vectors, LOOKALIKE) + shape_pairs(images, fit.scale, LOOKALIKE)
-             if slot == "augment" else [])
+    pairs = []
+    if slot == "augment":
+        pairs = lookalike_pairs(fit.ref_vectors, LOOKALIKE)
+        if merge_outlines:
+            pairs += shape_pairs(images, fit.scale, LOOKALIKE)
     classes, ref_class = build_classes(slot, refs, images, pairs, merge_names=merge_names)
     ref_class = np.asarray(ref_class)
     ranked = {"naive": rank(class_scores(naive_distances(slot, crops, images), ref_class, len(classes))),
@@ -631,7 +646,7 @@ class Run:
 
 
 def run(crops_dir: Path, refs_dir: Path, pool_path: Path | None = None,
-        slots: tuple[str, ...] = SLOT_TYPES) -> Run:
+        slots: tuple[str, ...] = SLOT_TYPES, merge_outlines: bool = True) -> Run:
     """Match every non empty crop in crops_dir/index.csv against the icons in refs_dir.
 
     pool_path defaults to refs_dir/mayhem_pool.csv. Pass a path that doesn't exist to run
@@ -654,7 +669,7 @@ def run(crops_dir: Path, refs_dir: Path, pool_path: Path | None = None,
         if not refs:
             print(f"{slot:<9} no reference icons found, skipped")
             continue
-        result = fit_slot(slot, rows, crops_dir, refs, refs_dir, out.calibration, pool)
+        result = fit_slot(slot, rows, crops_dir, refs, refs_dir, out.calibration, pool, merge_outlines)
         out.slots[slot] = result
         out.preds += result.preds
         out.classes += result.classes

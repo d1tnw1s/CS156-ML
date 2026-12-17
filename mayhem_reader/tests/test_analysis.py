@@ -46,6 +46,20 @@ class ConditionThreeTest(unittest.TestCase):
         self.assertEqual(analysis.names_left_summary(preds, mine_only=True)["crops"], 1)
 
 
+class ReportNumbersTest(unittest.TestCase):
+    def test_ratio_summary(self):
+        preds = [{"condition": "rendered", "slot_type": "item", "ratio": r} for r in ("0.1", "0.2", "0.6")]
+        preds.append({"condition": "naive", "slot_type": "item", "ratio": "0.9"})
+        self.assertEqual(analysis.ratio_summary(preds), {"item": {"crops": 3, "median": 0.2, "max": 0.6, "above_0.5": 1}})
+
+    def test_step_predictions(self):
+        rows = [{"names_left_steps": s} for s in ("4|2|1", "3|3|2", "2|1|0")]
+        out = analysis.step_predictions(rows)
+        self.assertAlmostEqual(out["picture only"], 1 / 4 + 1 / 3 + 1 / 2)
+        self.assertAlmostEqual(out["plus Mayhem list"], 1 / 2 + 1 / 3 + 1)
+        self.assertAlmostEqual(out["plus symbol color"], 1 + 1 / 2)
+
+
 class UncertaintyTest(unittest.TestCase):
     def test_beta_bound_closed_form(self):
         n = 1270

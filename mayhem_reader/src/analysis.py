@@ -10,8 +10,12 @@ the files in the data folder, so every number the writeup quotes comes from code
     wiki_disagreements   augments whose wiki icon is a different picture than CommunityDragon's
     tint_check           crops whose symbol color matches the tier of some possible name
     names_left_summary   how many augment names each step of condition 3 leaves
+    ratio_summary        the ratio test value per icon type, median, max and a count above 0.5
+    step_predictions     expected right single picks after each step of condition 3
     expected_single_pick accuracy of the single pick if ties between identical icons are coin flips
     beta_lower_bound     Bayesian lower bound on accuracy, next to Wilson's interval
+    domain_gap_examples  one labeled crop per icon type, for fig_domain_gap
+    fig_domain_gap       the official icon, the crop and the drawn icon side by side
 
 The four derivations in the notebook each get a numeric check here.
 
@@ -187,6 +191,7 @@ def wiki_disagreements(result: match.SlotResult, pool: list[dict]) -> list[dict]
     refs, ref_class, classes = result.refs, result.ref_class, result.classes
     by_name = match.names_index(refs)
     index_of_id = {r["ref_id"]: j for j, r in enumerate(refs)}
+    rendered = _rendered_rows(result)
     out = []
     for p in pool:
         named = match.icons_named(p["key"], by_name, refs)
@@ -196,10 +201,15 @@ def wiki_disagreements(result: match.SlotResult, pool: list[dict]) -> list[dict]
         name_classes = {int(ref_class[k]) for k in named}
         if int(ref_class[j]) in name_classes:
             continue
+        ids = {classes[c]["class_id"] for c in name_classes}
+        tint = {v: k for k, v in match.TINT_RARITY.items()}.get(p["rarity"], "")
+        crops = [q for q in rendered if q["pred_class"] in ids]
         out.append({"augment": p["name"], "tier": p["rarity"].removeprefix("k"),
                     "wiki_icon_looks_like": classes[int(ref_class[j])]["name_en"],
                     "link_corr": p["link_corr"],
-                    "communitydragon_picture": " / ".join(sorted({classes[c]["name_en"] for c in name_classes}))})
+                    "communitydragon_picture": " / ".join(sorted({classes[c]["name_en"] for c in name_classes})),
+                    "crops_with_that_picture": len(crops),
+                    "crops_in_its_tier_color": sum(q["glyph_tint"] == tint for q in crops)})
     return out
 
 
@@ -222,6 +232,27 @@ def names_left_summary(preds: list[dict], mine_only: bool = False) -> dict:
             "after_pool": round(float(steps[:, 1].mean()), 2), "after_color": round(float(steps[:, 2].mean()), 2),
             "one_name": int((steps[:, 2] == 1).sum()), "no_name": int((steps[:, 2] == 0).sum()),
             "distribution": dict(sorted(Counter(steps[:, 2].tolist()).items()))}
+
+
+def ratio_summary(preds: list[dict], condition: str = "rendered") -> dict[str, dict]:
+    """Confidence per icon type. The ratio test value D1/D2 for every crop, as median, max and a count above 0.5."""
+    out = {}
+    for slot in ("champion", "spell", "augment", "item"):
+        r = np.array([float(p["ratio"]) for p in preds if p["condition"] == condition and p["slot_type"] == slot])
+        if len(r):
+            out[slot] = {"crops": len(r), "median": round(float(np.median(r)), 3), "max": round(float(r.max()), 3),
+                         "above_0.5": int((r > 0.5).sum())}
+    return out
+
+
+def step_predictions(context_rows: list[dict]) -> dict[str, float]:
+    """Expected right single picks after each step of condition 3, from the flat posterior of each step.
+
+    A step that leaves k names is right with probability 1 / k, the same rule as derivation 3.
+    """
+    steps = np.array([[int(s) for s in p["names_left_steps"].split("|")] for p in context_rows])
+    names = ("picture only", "plus Mayhem list", "plus symbol color")
+    return {name: float(sum(1.0 / k for k in steps[:, j] if k > 0)) for j, name in enumerate(names)}
 
 
 def expected_single_pick(names_left: list[int]) -> float:
@@ -265,6 +296,80 @@ def icon_level(records: list[dict]) -> dict[str, tuple[int, int]]:
             out[key][0] += all(oks)
             out[key][1] += 1
     return {k: (v[0], v[1]) for k, v in out.items()}
+
+
+# ---------------------------------------------------------------- the domain gap
+
+def domain_gap_examples(results: dict[str, match.SlotResult], truth: dict[str, str]) -> list[dict]:
+    """One labeled crop per icon type for the domain gap figure.
+
+    Among crops naive gets wrong and condition 2 gets right, it takes the one with the median
+    rendered correlation. Icon types where naive never fails get their median crop instead.
+    Each example carries the correlation of the crop with the right icon in raw RGB (what naive
+    sees) and after drawing (what condition 2 sees).
+    """
+    out = []
+    for slot, res in results.items():
+        if res.fit is None:
+            continue
+        X, R = (a.astype(np.float64) for a in match.naive_vectors(slot, res.crops, res.images))
+        naive = {p["crop_file"]: p["pred_class"] for p in res.preds if p["condition"] == "naive"}
+        index_of = {c["class_id"]: k for k, c in enumerate(res.classes)}
+        rows = []
+        for i, p in enumerate(_rendered_rows(res)):
+            right = truth.get(p["crop_file"])
+            if right not in index_of:
+                continue
+            members = np.flatnonzero(res.ref_class == index_of[right])
+            j = int(members[res.fit.sim[i, members].argmax()])
+            rows.append({"slot": slot, "crop_index": i, "ref": j, "crop_file": p["crop_file"],
+                         "naive_right": naive.get(p["crop_file"]) == right, "rendered_right": p["pred_class"] == right,
+                         "raw_rho": float(np.corrcoef(X[i], R[j])[0, 1]), "drawn_rho": float(res.fit.sim[i, j])})
+        gap = [r for r in rows if not r["naive_right"] and r["rendered_right"]]
+        pool = sorted(gap or rows, key=lambda r: r["drawn_rho"])
+        if pool:
+            out.append({**pool[len(pool) // 2], "naive_errors": len(gap)})
+    return out
+
+
+def fig_domain_gap(plt, results: dict[str, match.SlotResult], examples: list[dict], dest) -> None:
+    """The official icon, the crop and the icon drawn the client's way, one column per icon type."""
+    fig, axes = plt.subplots(3, len(examples), figsize=(1.6 * len(examples) + 0.6, 5.2))
+    axes = np.atleast_2d(axes).reshape(3, len(examples))
+    for col, ex in enumerate(examples):
+        res = results[ex["slot"]]
+        rend = res.fit.renderer
+        official = match.composite(res.images[ex["ref"]], rend.bg)
+        crop = res.crops[ex["crop_index"]]
+        drawn = rend.ref_image(res.images[ex["ref"]], res.fit.scale)
+        if rend.mask is not None:  # champions are compared inside a circle, so dim the rest
+            drawn = drawn.copy()
+            drawn[~rend.mask] *= 0.3
+        panels = [(official, f"raw RGB ρ {ex['raw_rho']:.2f}"),
+                  (crop, "naive gets it right" if ex["naive_right"] else "naive gets it wrong"),
+                  (drawn, f"drawn ρ {ex['drawn_rho']:.3f}")]
+        for row, (img, note) in enumerate(panels):
+            ax = axes[row, col]
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for spine in ax.spines.values():
+                spine.set_visible(False)
+            ax.grid(False)
+            if img.ndim == 2:
+                ax.imshow(np.clip(img, 0, 255).astype(np.uint8), cmap="gray", vmin=0, vmax=255,
+                          interpolation="nearest")
+            else:
+                ax.imshow(np.clip(img, 0, 255).astype(np.uint8), interpolation="nearest")
+            ax.text(0.5, -0.06, note, transform=ax.transAxes, ha="center", va="top", fontsize=8, color="#0b0b0b")
+        axes[0, col].set_title(f"{ex['slot']}\ns = {res.fit.scale} px", fontsize=9, fontweight="normal",
+                               color="#52514e")
+    for row, label in enumerate(("official icon", "my crop", "drawn like the client")):
+        axes[row, 0].text(-0.12, 0.5, label, transform=axes[row, 0].transAxes, rotation=90, ha="right",
+                          va="center", fontsize=9, color="#52514e")
+    fig.suptitle("The domain gap, one crop per icon type", x=0.02, ha="left", fontweight="bold")
+    fig.tight_layout()
+    fig.savefig(dest, dpi=200)
+    plt.close(fig)
 
 
 # ---------------------------------------------------------------- derivation 1
